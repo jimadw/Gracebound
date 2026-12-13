@@ -1,0 +1,76 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
+import { JSDOM } from 'jsdom';
+
+describe('file:// protocol & GitHub Pages relative asset verification', () => {
+  it('index.html has zero ES module scripts, uses relative ./ paths, and boots cleanly offline', async () => {
+    const rootDir = process.cwd();
+    const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+
+    // No ES modules anywhere in index.html
+    expect(html).not.toMatch(/type\s*=\s*["']module["']/i);
+
+    const dom = new JSDOM(html, {
+      url: 'file:///C:/Users/dimia/Desktop/ER_advisor/index.html',
+      runScripts: 'dangerously',
+    });
+
+    const doc = dom.window.document;
+
+    // Verify favicon & stylesheet use relative ./ paths and exist on disk
+    const iconLink = doc.querySelector('link[rel="icon"]');
+    expect(iconLink?.getAttribute('href')).toBe('./favicon.svg');
+    expect(fs.existsSync(path.join(rootDir, 'favicon.svg'))).toBe(true);
+
+    const cssLink = doc.querySelector('link[rel="stylesheet"][href^="./"]');
+    expect(cssLink?.getAttribute('href')).toBe('./assets/app.css');
+    expect(fs.existsSync(path.join(rootDir, 'assets', 'app.css'))).toBe(true);
+
+    // Verify all scripts use relative ./ paths in exact load order and exist on disk
+    const scripts = Array.from(doc.querySelectorAll('script[src]')).map((s) =>
+      s.getAttribute('src')
+    );
+    expect(scripts).toEqual([
+      './data/fanapi-bundle.js',
+      './data/app-data.js',
+      './assets/app.js',
+    ]);
+
+    for (const relSrc of scripts) {
+      expect(relSrc?.startsWith('./')).toBe(true);
+      expect(fs.existsSync(path.join(rootDir, relSrc.slice(2)))).toBe(true);
+    }
+
+    // Verify static map referenced in APP_DATA exists on disk
+    expect(fs.existsSync(path.join(rootDir, 'maps', 'lands-between-map.svg'))).toBe(true);
+
+    // Block fetch() completely (simulating offline file:// CORS restrictions) and spy on console.error
+    const consoleErrorSpy = vi.fn();
+    dom.window.console.error = consoleErrorSpy;
+    dom.window.scrollTo = vi.fn();
+    dom.window.fetch = vi.fn(() => {
+      throw new Error('Network/file fetch blocked in file:// test');
+    });
+
+    // Execute the 3 classic <script> files sequentially in the JSDOM window
+    for (const relSrc of scripts) {
+      const code = fs.readFileSync(path.join(rootDir, relSrc.slice(2)), 'utf8');
+      dom.window.eval(code);
+    }
+
+    // Give React root a tick to commit initial render
+    await new Promise((r) => setTimeout(r, 120));
+
+    expect(dom.window.FAN_API_DATA).toBeDefined();
+    expect(dom.window.APP_DATA).toBeDefined();
+    expect(doc.getElementById('root')?.textContent).toContain('Gracebound');
+    expect(doc.getElementById('root')?.textContent).toContain('Wiki Search');
+    expect(doc.getElementById('root')?.textContent).toContain('Battle Advisor');
+    expect(doc.getElementById('root')?.textContent).toContain('Build Rater');
+    expect(doc.getElementById('root')?.textContent).toContain('Uchigatana');
+    expect(consoleErrorSpy).not.toHaveBeenCalled();
+
+    dom.window.close();
+  });
+});

@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-canvas: #090b10;
+    --bg-surface: #11151e;
+    --bg-card: #161b26;
+    --bg-elevated: #1d2433;
+    --border-subtle: #262f42;
+    --border-gold: rgba(212, 175, 55, 0.35);
+    --gold-primary: #d4af37;
+    --gold-bright: #efd077;
+    --gold-dim: #9c7e27;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: #e6eaf2;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+  }
+}
+
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+  letter-spacing: 0.03em;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Atmospheric dark backdrop */
+.er-backdrop {
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -12%, rgba(212, 175, 55, 0.09), transparent 65%),
+    radial-gradient(ellipse 40% 30% at 88% 12%, rgba(99, 102, 241, 0.05), transparent 60%);
+}
+
+/* Custom sleek dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1017;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #273044;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4661;
+}
+
+/* Range input dark gold styling */
+input[type='range'].er-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #232b3d;
+  outline: none;
+}
+
+input[type='range'].er-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #e5c158;
+  border: 2px solid #090b10;
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.55);
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+input[type='range'].er-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background: #f3d780;
+}
+
+input[type='range'].er-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #e5c158;
+  border: 2px solid #090b10;
+  cursor: pointer;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0.9;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.15);
+    opacity: 0;
+  }
+}
+
+.pin-pulse {
+  animation: pulseRing 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}

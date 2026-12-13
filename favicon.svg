@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Gracebound Favicon">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#1d2434" />
+      <stop offset="100%" stop-color="#090b10" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7e19c" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#9c7a1f" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f3d06b" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Obsidian dark badge -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)" stroke="url(#gold)" stroke-width="2" />
+  <circle cx="32" cy="32" r="24" fill="url(#glow)" />
+
+  <!-- Stylized Elden-inspired intertwined golden rune motif -->
+  <g fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Central vertical spear / grace axis -->
+    <line x1="32" y1="11" x2="32" y2="53" stroke-width="2.4" />
+    <!-- Top grace arc -->
+    <path d="M 19 20 Q 32 29 45 20" stroke-width="2.2" />
+    <!-- Intertwined Great Rings -->
+    <circle cx="32" cy="27" r="10.5" stroke-width="2.2" />
+    <circle cx="24.5" cy="37" r="9" stroke-width="2" opacity="0.92" />
+    <circle cx="39.5" cy="37" r="9" stroke-width="2" opacity="0.92" />
+    <!-- Lower anchoring arc -->
+    <path d="M 21 48 Q 32 42 43 48" stroke-width="2" opacity="0.85" />
+  </g>
+
+  <!-- Subtle central spark -->
+  <circle cx="32" cy="32" r="2.2" fill="#f9e6a8" />
+</svg>

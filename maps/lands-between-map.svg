@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750" role="img" aria-label="Cartographic Map of The Lands Between">
+  <defs>
+    <radialGradient id="oceanGrad" cx="46%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#141b27" />
+      <stop offset="60%" stop-color="#0d121b" />
+      <stop offset="100%" stop-color="#080b11" />
+    </radialGradient>
+    <radialGradient id="erdtreeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f3d06b" stop-opacity="0.55" />
+      <stop offset="45%" stop-color="#d4af37" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="caelidTint" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#4e2324" />
+      <stop offset="100%" stop-color="#2e181b" />
+    </radialGradient>
+    <linearGradient id="snowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c3747" />
+      <stop offset="100%" stop-color="#1f2734" />
+    </linearGradient>
+    <linearGradient id="altusGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3c3422" />
+      <stop offset="100%" stop-color="#282319" />
+    </linearGradient>
+    <linearGradient id="limgraveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#243028" />
+      <stop offset="100%" stop-color="#1a221d" />
+    </linearGradient>
+    <linearGradient id="liurniaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e2c3a" />
+      <stop offset="100%" stop-color="#16212d" />
+    </linearGradient>
+    <linearGradient id="gelmirGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#332520" />
+      <stop offset="100%" stop-color="#211917" />
+    </linearGradient>
+    <filter id="landShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.55" />
+    </filter>
+    <pattern id="gridPattern" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#d4af37" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Ocean background & subtle cartographic grid -->
+  <rect width="1000" height="750" fill="url(#oceanGrad)" />
+  <rect width="1000" height="750" fill="url(#gridPattern)" />
+
+  <!-- Subtle cartographic ocean rings around central bay -->
+  <circle cx="440" cy="480" r="145" fill="none" stroke="#d4af37" stroke-opacity="0.06" stroke-dasharray="4 6" />
+  <circle cx="440" cy="480" r="240" fill="none" stroke="#d4af37" stroke-opacity="0.04" stroke-dasharray="3 8" />
+
+  <!-- Decorative border frame -->
+  <rect x="14" y="14" width="972" height="722" rx="8" fill="none" stroke="#d4af37" stroke-opacity="0.22" stroke-width="1.2" />
+  <rect x="20" y="20" width="960" height="710" rx="5" fill="none" stroke="#d4af37" stroke-opacity="0.09" stroke-width="1" />
+
+  <!-- Miquella's Haligtree (Far North Island) -->
+  <g filter="url(#landShadow)">
+    <path d="M 555 32 Q 590 18 625 34 Q 638 56 616 74 Q 582 84 556 68 Q 542 50 555 32 Z"
+          fill="url(#snowGrad)" stroke="#9ca9bc" stroke-opacity="0.45" stroke-width="1.4" />
+  </g>
+
+  <!-- Consecrated Snowfield & Mountaintops of the Giants (Northeast) -->
+  <g filter="url(#landShadow)">
+    <path d="M 505 110 Q 535 76 595 82 L 668 84 Q 724 96 745 148 L 766 220 Q 752 266 704 274 L 642 260 Q 594 242 572 214 L 516 174 Q 492 146 505 110 Z"
+          fill="url(#snowGrad)" stroke="#95a5bc" stroke-opacity="0.45" stroke-width="1.5" />
+    <!-- Mountain ridge contour lines -->
+    <path d="M 605 135 L 635 112 L 665 140 M 675 182 L 710 156 L 736 190 M 680 230 L 718 208 L 745 236"
+          fill="none" stroke="#cbd5e1" stroke-opacity="0.2" stroke-width="1.2" />
+  </g>
+
+  <!-- Mt. Gelmir (Northwest Volcanic Peak) -->
+  <g filter="url(#landShadow)">
+    <path d="M 218 158 Q 258 118 320 132 L 348 176 L 332 232 Q 282 246 236 226 Q 202 198 218 158 Z"
+          fill="url(#gelmirGrad)" stroke="#c2785c" stroke-opacity="0.45" stroke-width="1.5" />
+    <!-- Volcanic caldera mark -->
+    <circle cx="264" cy="168" r="14" fill="none" stroke="#ea580c" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 3" />
+  </g>
+
+  <!-- Altus Plateau & Leyndell Royal Capital (North-Central) -->
+  <g filter="url(#landShadow)">
+    <path d="M 334 172 Q 405 146 476 168 L 542 214 Q 566 258 548 308 Q 512 336 456 324 L 386 294 L 328 242 Z"
+          fill="url(#altusGrad)" stroke="#d4af37" stroke-opacity="0.48" stroke-width="1.5" />
+    <!-- Erdtree radiant glow at Leyndell -->
+    <circle cx="508" cy="272" r="56" fill="url(#erdtreeGlow)" />
+    <circle cx="508" cy="272" r="10" fill="#f3d06b" fill-opacity="0.32" stroke="#f3d06b" stroke-opacity="0.7" stroke-width="1.2" />
+  </g>
+
+  <!-- Liurnia of the Lakes (West Basin) -->
+  <g filter="url(#landShadow)">
+    <path d="M 186 266 Q 248 232 318 256 L 336 332 Q 332 412 308 462 L 236 480 Q 178 462 162 406 Q 152 332 186 266 Z"
+          fill="url(#liurniaGrad)" stroke="#6c8fb4" stroke-opacity="0.45" stroke-width="1.5" />
+    <!-- Flooded lake basin & Raya Lucaria isle -->
+    <ellipse cx="242" cy="378" rx="46" ry="66" fill="#0f1824" fill-opacity="0.65" stroke="#53789c" stroke-opacity="0.35" stroke-width="1" />
+    <polygon points="242,356 258,376 242,396 226,376" fill="#25394f" stroke="#8eb4d9" stroke-opacity="0.55" stroke-width="1" />
+  </g>
+
+  <!-- Limgrave & Stormveil Castle (South-Central) -->
+  <g filter="url(#landShadow)">
+    <path d="M 262 478 Q 326 458 408 476 L 456 520 Q 464 580 420 618 L 322 624 Q 264 596 254 538 Z"
+          fill="url(#limgraveGrad)" stroke="#759b7c" stroke-opacity="0.45" stroke-width="1.5" />
+    <!-- Stormveil ridge -->
+    <path d="M 270 492 L 315 478 L 326 516 L 284 522 Z" fill="#2c3631" stroke="#a3b59f" stroke-opacity="0.35" stroke-width="1" />
+  </g>
+
+  <!-- Weeping Peninsula (Far South) -->
+  <g filter="url(#landShadow)">
+    <path d="M 304 636 Q 354 626 394 648 Q 406 684 366 704 Q 312 708 286 676 Q 282 652 304 636 Z"
+          fill="url(#limgraveGrad)" stroke="#6d8f74" stroke-opacity="0.42" stroke-width="1.4" />
+    <!-- Bridge of Sacrifice -->
+    <line x1="348" y1="620" x2="348" y2="638" stroke="#d4af37" stroke-opacity="0.5" stroke-width="2.5" />
+  </g>
+
+  <!-- Caelid & Dragonbarrow (Southeast Scarlet Peninsula) -->
+  <g filter="url(#landShadow)">
+    <path d="M 454 504 Q 518 456 606 462 L 664 514 Q 684 576 648 614 Q 574 636 492 612 L 452 562 Z"
+          fill="url(#caelidTint)" stroke="#c26464" stroke-opacity="0.48" stroke-width="1.5" />
+    <!-- Swamp of Aeonia crater -->
+    <ellipse cx="556" cy="542" rx="36" ry="22" fill="#632629" fill-opacity="0.55" stroke="#d97777" stroke-opacity="0.3" stroke-width="1" />
+  </g>
+
+  <!-- Crumbling Farum Azula (Eastern Floating Vortex) -->
+  <g filter="url(#landShadow)">
+    <circle cx="870" cy="336" r="64" fill="none" stroke="#d4af37" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="5 5" />
+    <circle cx="870" cy="336" r="46" fill="none" stroke="#d4af37" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 4" />
+    <path d="M 836 312 Q 872 288 906 314 L 914 358 Q 884 384 844 370 L 826 340 Z"
+          fill="#2c2a29" stroke="#d4af37" stroke-opacity="0.55" stroke-width="1.4" />
+  </g>
+
+  <!-- Subtle Ancient Roads -->
+  <path d="M 348 666 L 348 560 L 302 496 L 266 410 L 302 278 L 410 232 L 496 274 L 598 206 L 702 212"
+        fill="none" stroke="#d4af37" stroke-opacity="0.2" stroke-width="1.3" stroke-dasharray="4 4" />
+  <path d="M 382 542 L 474 526 L 560 540 L 632 568"
+        fill="none" stroke="#d4af37" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="4 4" />
+
+  <!-- Underground Depths Inset Box (Bottom-Right) -->
+  <g>
+    <rect x="708" y="498" width="256" height="214" rx="8" fill="#0b0f18" fill-opacity="0.92" stroke="#6366f1" stroke-opacity="0.45" stroke-width="1.3" />
+    <rect x="713" y="503" width="246" height="204" rx="5" fill="none" stroke="#6366f1" stroke-opacity="0.18" stroke-width="1" />
+    <text x="836" y="523" text-anchor="middle" fill="#a5b4fc" font-family="Cinzel, Georgia, serif" font-size="11.5" letter-spacing="1.6">UNDERGROUND DEPTHS</text>
+    <!-- Underground cavern silhouettes -->
+    <ellipse cx="772" cy="592" rx="34" ry="22" fill="#172236" stroke="#60a5fa" stroke-opacity="0.4" stroke-width="1" />
+    <ellipse cx="814" cy="556" rx="28" ry="16" fill="#182238" stroke="#818cf8" stroke-opacity="0.4" stroke-width="1" />
+    <ellipse cx="842" cy="645" rx="32" ry="18" fill="#1e2420" stroke="#86efac" stroke-opacity="0.35" stroke-width="1" />
+    <ellipse cx="760" cy="662" rx="32" ry="18" fill="#321822" stroke="#f87171" stroke-opacity="0.4" stroke-width="1" />
+    <ellipse cx="904" cy="614" rx="34" ry="22" fill="#35171b" stroke="#ef4444" stroke-opacity="0.48" stroke-width="1.1" />
+    <!-- Inset labels -->
+    <text x="772" y="596" text-anchor="middle" fill="#93c5fd" font-family="Inter, sans-serif" font-size="9" opacity="0.85">Siofra River</text>
+    <text x="814" y="560" text-anchor="middle" fill="#c7d2fe" font-family="Inter, sans-serif" font-size="9" opacity="0.85">Nokron</text>
+    <text x="842" y="649" text-anchor="middle" fill="#a7f3d0" font-family="Inter, sans-serif" font-size="9" opacity="0.8">Deeproot</text>
+    <text x="760" y="666" text-anchor="middle" fill="#fca5a5" font-family="Inter, sans-serif" font-size="9" opacity="0.85">Lake of Rot</text>
+    <text x="904" y="618" text-anchor="middle" fill="#fca5a5" font-family="Inter, sans-serif" font-size="9" opacity="0.9">Mohgwyn</text>
+  </g>
+
+  <!-- Compass Rose (Top-Left) -->
+  <g transform="translate(82, 86)" opacity="0.65">
+    <circle cx="0" cy="0" r="28" fill="none" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1" />
+    <polygon points="0,-24 5,-5 0,-9 -5,-5" fill="#d4af37" />
+    <polygon points="0,24 4,5 0,9 -4,5" fill="#7c6830" />
+    <polygon points="-24,0 -5,-4 -9,0 -5,4" fill="#7c6830" />
+    <polygon points="24,0 5,-4 9,0 5,4" fill="#7c6830" />
+    <text x="0" y="-31" text-anchor="middle" fill="#e5c158" font-family="Cinzel, Georgia, serif" font-size="10">N</text>
+  </g>
+
+  <!-- Map Title Banner (Bottom-Left) -->
+  <g transform="translate(42, 686)">
+    <text x="0" y="0" fill="#e5c158" font-family="Cinzel, Georgia, serif" font-size="16" letter-spacing="2.2" opacity="0.85">THE LANDS BETWEEN</text>
+    <text x="0" y="18" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.2" opacity="0.65">TACTICAL REGION &amp; DROP CHART</text>
+  </g>
+
+  <!-- Region Typography Labels -->
+  <g font-family="Cinzel, Georgia, serif" text-anchor="middle" fill="#e2d4ad" opacity="0.72" pointer-events="none">
+    <text x="590" y="54" font-size="10.5" letter-spacing="1.2">HALIGTREE</text>
+    <text x="556" y="114" font-size="10" letter-spacing="1">SNOWFIELD</text>
+    <text x="676" y="176" font-size="12" letter-spacing="1.4">MOUNTAINTOPS</text>
+    <text x="272" y="196" font-size="11" letter-spacing="1.2">MT. GELMIR</text>
+    <text x="412" y="226" font-size="12" letter-spacing="1.4">ALTUS PLATEAU</text>
+    <text x="502" y="294" font-size="11.5" letter-spacing="1.3" fill="#f3d06b">LEYNDELL</text>
+    <text x="236" y="344" font-size="12" letter-spacing="1.4">LIURNIA</text>
+    <text x="358" y="558" font-size="13" letter-spacing="1.5">LIMGRAVE</text>
+    <text x="342" y="676" font-size="10" letter-spacing="1">WEEPING PENINSULA</text>
+    <text x="562" y="546" font-size="13" letter-spacing="1.6" fill="#f0b6b6">CAELID</text>
+    <text x="870" y="392" font-size="10.5" letter-spacing="1.2">FARUM AZULA</text>
+  </g>
+</svg>

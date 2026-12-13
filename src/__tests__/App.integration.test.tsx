@@ -1,0 +1,116 @@
+import '@testing-library/jest-dom/vitest';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import App from '../App';
+import { clearApiCache } from '../services/cache';
+
+describe('Gracebound App end-to-end UI flows (offline bundled data)', () => {
+  beforeEach(() => {
+    clearApiCache();
+    window.scrollTo = vi.fn();
+    Element.prototype.scrollIntoView = vi.fn();
+    vi.stubGlobal('fetch', vi.fn(() => {
+      throw new Error('App should not call fetch() when running from local bundles');
+    }));
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it('loads real bundled window.FAN_API_DATA & window.APP_DATA with zero fetch calls across Wiki Search & Battle Advisor', async () => {
+    expect(window.FAN_API_DATA?.weapons.length).toBeGreaterThan(200);
+    expect(window.FAN_API_DATA?.bosses.length).toBeGreaterThan(80);
+    expect(window.APP_DATA?.playstyles.length).toBeGreaterThanOrEqual(5);
+
+    render(<App />);
+
+    // 3 segmented mode tabs
+    expect(screen.getByRole('tab', { name: /Wiki Search/i })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: /Battle Advisor/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Build Rater/i })).toBeInTheDocument();
+
+    // Bundled Uchigatana renders immediately without any network fetch
+    await waitFor(() => {
+      expect(screen.getAllByText('Uchigatana').length).toBeGreaterThan(0);
+    });
+
+    // Zero fetch() calls, zero native <select> elements, zero debug cache text
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+    expect(screen.queryByText(/Fan API Cache/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/instant cache hit/i)).not.toBeInTheDocument();
+    expect(document.querySelectorAll('select').length).toBe(0);
+
+    // Category filter pills present
+    expect(screen.getByRole('button', { name: 'All' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Bosses' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Weapons' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Items' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Talismans' })).toBeInTheDocument();
+
+    // Open in Battle Advisor transition
+    fireEvent.click(screen.getByRole('button', { name: /Open in Battle Advisor/i }));
+    await waitFor(() => {
+      expect(screen.getByRole('tab', { name: /Battle Advisor/i })).toHaveAttribute('aria-selected', 'true');
+    });
+
+    // Custom dark dropdowns work with zero native <select>
+    expect(document.querySelectorAll('select').length).toBe(0);
+    const playstyleTrigger = screen.getByRole('combobox', { name: /Playstyle/i });
+    fireEvent.click(playstyleTrigger);
+    fireEvent.click(screen.getByRole('option', { name: /Cautious \/ Spacing/i }));
+    expect(playstyleTrigger).toHaveTextContent(/Cautious \/ Spacing/i);
+
+    // Verify Battle Advisor outputs & relative static map path
+    expect(screen.getByText(/Optimal Stat Allocation/i)).toBeInTheDocument();
+    expect(screen.getByText(/Combat Loop & Tactical Execution/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Boss Matchups/i })).toBeInTheDocument();
+    const mapImg = screen.getByAltText(/Static cartographic map of The Lands Between/i);
+    expect(mapImg).toHaveAttribute('src', './maps/lands-between-map.svg');
+
+    // Change Rune Level preset to 150
+    fireEvent.click(screen.getByRole('button', { name: '150' }));
+    expect(screen.getByText('RL 150')).toBeInTheDocument();
+  });
+
+  it('evaluates Build Rater stats, detects flaws, and improves grade via Apply Suggested Fix', async () => {
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getAllByText('Uchigatana').length).toBeGreaterThan(0);
+    });
+    fireEvent.click(screen.getByRole('tab', { name: /Build Rater/i }));
+
+    expect(document.querySelectorAll('select').length).toBe(0);
+    expect(screen.getByText(/Build Rater & Soft-Cap Optimizer/i)).toBeInTheDocument();
+    expect(screen.getAllByText('Survivability').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Weapon Synergy').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Stat Efficiency').length).toBeGreaterThan(0);
+
+    // Switch starting class via custom dropdown
+    const classTrigger = screen.getByRole('combobox', { name: /Starting Class/i });
+    fireEvent.click(classTrigger);
+    fireEvent.click(screen.getByRole('option', { name: /Vagabond/i }));
+    expect(classTrigger).toHaveTextContent(/Vagabond/i);
+
+    // Lower Vigor to Vagabond minimum (15) and overcap Arcane to 90
+    const vigorInput = screen.getByLabelText('Vigor level') as HTMLInputElement;
+    fireEvent.change(vigorInput, { target: { value: '15' } });
+    const arcaneInput = screen.getByLabelText('Arcane level') as HTMLInputElement;
+    fireEvent.change(arcaneInput, { target: { value: '90' } });
+
+    expect(screen.getByText(/Over Cap \(>80\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Increase Vigor from 15/i)).toBeInTheDocument();
+
+    // Apply Suggested Fix
+    fireEvent.click(screen.getByRole('button', { name: /Apply Suggested Fix/i }));
+
+    await waitFor(() => {
+      expect(Number((screen.getByLabelText('Vigor level') as HTMLInputElement).value)).toBeGreaterThanOrEqual(45);
+      expect(screen.getByRole('button', { name: /Undo/i })).toBeInTheDocument();
+    });
+
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+  });
+});
