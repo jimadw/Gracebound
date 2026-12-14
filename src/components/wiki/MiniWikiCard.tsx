@@ -23,22 +23,22 @@ interface MiniWikiCardProps {
 const CATEGORY_META = {
   bosses: {
     label: 'Boss',
-    badgeClass: 'border-rose-500/35 bg-rose-500/10 text-rose-300',
+    badgeClass: 'border-rose-500/35 bg-rose-950/35 text-rose-200',
     icon: Skull,
   },
   weapons: {
     label: 'Weapon',
-    badgeClass: 'border-[#d4af37]/40 bg-[#d4af37]/10 text-[#f1d685]',
+    badgeClass: 'border-[#c5a059]/40 bg-[#241e14] text-[#ead5a1]',
     icon: Swords,
   },
   talismans: {
     label: 'Talisman',
-    badgeClass: 'border-indigo-400/35 bg-indigo-500/10 text-indigo-300',
+    badgeClass: 'border-amber-400/35 bg-amber-950/30 text-amber-200',
     icon: Sparkles,
   },
   items: {
     label: 'Item',
-    badgeClass: 'border-emerald-400/35 bg-emerald-500/10 text-emerald-300',
+    badgeClass: 'border-emerald-500/35 bg-emerald-950/30 text-emerald-200',
     icon: Package,
   },
 } as const;
@@ -50,15 +50,15 @@ export function MiniWikiCard({
 }: MiniWikiCardProps) {
   if (!entry) {
     return (
-      <div className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#2a3347] bg-[#121620]/70 p-8 text-center">
-        <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#2a3347] bg-[#171d2a]">
-          <Swords size={24} className="text-[#d4af37]/75" />
+      <div className="flex min-h-[360px] flex-col items-center justify-center rounded-md border border-dashed border-[#c5a059]/25 bg-[#13110f]/80 p-8 text-center">
+        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-md border border-[#c5a059]/25 bg-[#1a1714]">
+          <Swords size={22} className="text-[#c5a059]/80" />
         </div>
-        <h3 className="font-display text-base font-semibold text-slate-200">
+        <h3 className="font-display text-base font-semibold text-[#efe8db]">
           Select an Entry to Inspect
         </h3>
-        <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-slate-400">
-          Choose any boss, weapon, talisman, or item from the results list to inspect its stats,
+        <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[#9b9183]">
+          Choose any boss, weapon, talisman, or item from the index to inspect its lore, stats,
           scaling, drops, and tactical actions.
         </p>
       </div>
@@ -71,71 +71,63 @@ export function MiniWikiCard({
   const isBoss = entry.kind === 'bosses';
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-[#2a3347] bg-[#141925] shadow-xl shadow-black/40">
-      {/* Header banner */}
-      <div className="border-b border-[#232c3f] bg-gradient-to-b from-[#1a2132] to-[#141925] p-5">
+    <article className="flex flex-col overflow-hidden rounded-md border border-[#c5a059]/25 bg-[#13110f] shadow-xl shadow-black/50">
+      {/* Header Showcase */}
+      <div className="border-b border-[#c5a059]/20 bg-gradient-to-b from-[#1a1714] to-[#13110f] p-4 sm:p-5">
         {isBoss ? (
-          /* Full-bleed widescreen boss portrait banner */
-          <div className="space-y-4">
+          <div className="space-y-3.5">
             <EntityImage src={entry.image} alt={entry.name} kind="bosses" size="banner" />
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span
-                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${meta.badgeClass}`}
+                  className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${meta.badgeClass}`}
                 >
-                  <CategoryIcon size={12} />
+                  <CategoryIcon size={11} />
                   {meta.label}
                 </span>
-                <span className="rounded-full border border-[#2d364b] bg-[#0f131d] px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
-                  {entry.region}
-                </span>
+                <span className="text-[11px] font-medium text-[#a3998b]">{entry.region}</span>
               </div>
-              <h2 className="font-display mt-2 text-xl font-semibold leading-snug text-[#f5dfa0]">
+              <h2 className="font-display mt-2 text-xl font-semibold leading-snug text-[#f0dca8]">
                 {entry.name}
               </h2>
-              <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-300">
-                <span className="inline-flex items-center gap-1 text-slate-300">
-                  <MapPin size={13} className="text-[#e5c158]" />
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#cfc5b5]">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin size={13} className="text-[#c5a059]" />
                   {entry.location}
                 </span>
-                <span className="font-mono-num inline-flex items-center gap-1 text-rose-300">
+                <span className="font-mono-num inline-flex items-center gap-1.5 text-rose-300">
                   <Heart size={13} />
-                  HP: {entry.healthPoints}
+                  HP {entry.healthPoints}
                 </span>
               </div>
             </div>
           </div>
         ) : (
-          /* Balanced centered transparent icon showcase for weapons, items & talismans */
           <div className="flex items-center gap-4">
             <EntityImage src={entry.image} alt={entry.name} kind={entry.kind} size="lg" />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span
-                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${meta.badgeClass}`}
+                  className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${meta.badgeClass}`}
                 >
-                  <CategoryIcon size={12} />
+                  <CategoryIcon size={11} />
                   {meta.label}
                 </span>
                 {entry.kind === 'weapons' && (
-                  <span className="rounded-full border border-[#2d364b] bg-[#0f131d] px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
-                    {entry.category}
-                  </span>
+                  <span className="text-[11px] font-medium text-[#a3998b]">{entry.category}</span>
                 )}
                 {entry.kind === 'items' && entry.type && (
-                  <span className="rounded-full border border-[#2d364b] bg-[#0f131d] px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
-                    {entry.type}
-                  </span>
+                  <span className="text-[11px] font-medium text-[#a3998b]">{entry.type}</span>
                 )}
               </div>
-              <h2 className="font-display mt-2 text-xl font-semibold leading-snug text-[#f5dfa0]">
+              <h2 className="font-display mt-1.5 text-lg font-semibold leading-snug text-[#f0dca8] sm:text-xl">
                 {entry.name}
               </h2>
               {entry.kind === 'weapons' && (
-                <div className="mt-2 inline-flex items-center gap-1.5 text-xs text-slate-300">
-                  <Scale size={13} className="text-[#e5c158]" />
+                <div className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-[#cfc5b5]">
+                  <Scale size={13} className="text-[#c5a059]" />
                   <span>
-                    Weight: <strong className="font-mono-num text-slate-100">{entry.weight}</strong>
+                    Weight: <strong className="font-mono-num text-[#efe8db]">{entry.weight}</strong>
                   </span>
                 </div>
               )}
@@ -148,7 +140,7 @@ export function MiniWikiCard({
           <button
             type="button"
             onClick={() => onOpenInAdvisor(entry)}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d4af37]/50 bg-[#d4af37]/15 px-3.5 py-2.5 text-xs font-semibold text-[#f7e19c] transition hover:bg-[#d4af37]/25"
+            className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-md border border-[#c5a059]/50 bg-[#241e15] px-3 py-2 text-xs font-semibold text-[#f2dfa9] transition hover:bg-[#2f271b]"
           >
             <Compass size={14} />
             Open in Battle Advisor
@@ -162,80 +154,74 @@ export function MiniWikiCard({
                 ? `Highlight ${mapPin.region} on the Lands Between map`
                 : 'No map coordinate is recorded for this entry'
             }
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#2e384f] bg-[#1a2132] px-3.5 py-2.5 text-xs font-semibold text-slate-100 transition hover:border-[#d4af37]/45 hover:text-[#f3d988] disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-md border border-[#c5a059]/25 bg-[#1a1714] px-3 py-2 text-xs font-semibold text-[#e6ddd0] transition hover:border-[#c5a059]/50 hover:text-[#f2dfa9] disabled:cursor-not-allowed disabled:opacity-40"
           >
-            <MapPin size={14} className="text-[#e5c158]" />
+            <MapPin size={14} className="text-[#c5a059]" />
             {mapPin ? `Highlight on Map (${mapPin.region})` : 'No Map Pin Available'}
           </button>
         </div>
       </div>
 
-      {/* Body details */}
-      <div className="space-y-5 p-5">
+      {/* Editorial Body — Horizontal Hairline Dividers instead of Nested Boxes */}
+      <div className="divide-y divide-[#c5a059]/15 px-4 py-1 sm:px-5">
         {/* Description */}
-        <div>
-          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            Description
+        <div className="py-4">
+          <h3 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9b9183]">
+            Lore &amp; Description
           </h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{entry.description}</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-[#d9d0c1]">{entry.description}</p>
         </div>
 
-        {/* WEAPON DETAILS */}
+        {/* WEAPON STATS */}
         {entry.kind === 'weapons' && (
           <>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-[#252e42] bg-[#0f131d] p-3.5">
-                <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                  <Swords size={12} className="text-[#e5c158]" />
+            <div className="grid grid-cols-1 gap-5 py-4 sm:grid-cols-2">
+              <div>
+                <div className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9b9183]">
+                  <Swords size={12} className="text-[#c5a059]" />
                   Attack Power
                 </div>
-                <div className="grid grid-cols-3 gap-2">
+                <dl className="grid grid-cols-3 gap-x-3 gap-y-2">
                   {entry.attack.map((a) => (
-                    <div
-                      key={a.name}
-                      className="rounded-lg bg-[#161c29] px-2 py-1.5 text-center"
-                    >
-                      <div className="text-[10px] uppercase text-slate-400">{a.name}</div>
-                      <div
+                    <div key={a.name} className="border-b border-[#c5a059]/10 pb-1">
+                      <dt className="text-[10px] uppercase text-[#8f8577]">{a.name}</dt>
+                      <dd
                         className={`font-mono-num text-xs font-semibold ${
-                          a.amount > 0 ? 'text-slate-100' : 'text-slate-600'
+                          a.amount > 0 ? 'text-[#efe8db]' : 'text-[#5b544a]'
                         }`}
                       >
                         {a.amount}
-                      </div>
+                      </dd>
                     </div>
                   ))}
-                </div>
+                </dl>
               </div>
 
-              <div className="rounded-xl border border-[#252e42] bg-[#0f131d] p-3.5">
-                <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                  <Shield size={12} className="text-sky-400" />
-                  Guarded Damage Negation
+              <div>
+                <div className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9b9183]">
+                  <Shield size={12} className="text-[#a89f91]" />
+                  Guarded Negation
                 </div>
-                <div className="grid grid-cols-3 gap-2">
+                <dl className="grid grid-cols-3 gap-x-3 gap-y-2">
                   {entry.defence.map((d) => (
-                    <div
-                      key={d.name}
-                      className="rounded-lg bg-[#161c29] px-2 py-1.5 text-center"
-                    >
-                      <div className="text-[10px] uppercase text-slate-400">{d.name}</div>
-                      <div
+                    <div key={d.name} className="border-b border-[#c5a059]/10 pb-1">
+                      <dt className="text-[10px] uppercase text-[#8f8577]">{d.name}</dt>
+                      <dd
                         className={`font-mono-num text-xs font-semibold ${
-                          d.amount > 0 ? 'text-slate-100' : 'text-slate-600'
+                          d.amount > 0 ? 'text-[#efe8db]' : 'text-[#5b544a]'
                         }`}
                       >
                         {d.amount}
-                      </div>
+                      </dd>
                     </div>
                   ))}
-                </div>
+                </dl>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-[#252e42] bg-[#0f131d] p-3.5">
-                <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <div className="grid grid-cols-1 gap-5 py-4 sm:grid-cols-2">
+              <div>
+                <div className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9b9183]">
                   Attribute Scaling
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -243,22 +229,22 @@ export function MiniWikiCard({
                     entry.scalesWith.map((sc) => (
                       <div
                         key={sc.name}
-                        className="flex items-center gap-1.5 rounded-lg border border-[#d4af37]/30 bg-[#1c1a14] px-2.5 py-1"
+                        className="inline-flex items-center gap-1.5 rounded border border-[#c5a059]/30 bg-[#1d1913] px-2.5 py-1"
                       >
-                        <span className="text-xs font-medium text-slate-300">{sc.name}</span>
-                        <span className="font-mono-num text-xs font-bold text-[#f3d780]">
+                        <span className="text-xs text-[#cfc5b5]">{sc.name}</span>
+                        <span className="font-mono-num text-xs font-bold text-[#ead5a1]">
                           {sc.scaling}
                         </span>
                       </div>
                     ))
                   ) : (
-                    <span className="text-xs text-slate-500">No scaling listed</span>
+                    <span className="text-xs text-[#787064]">No scaling listed</span>
                   )}
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#252e42] bg-[#0f131d] p-3.5">
-                <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <div>
+                <div className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9b9183]">
                   Required Attributes
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -268,16 +254,16 @@ export function MiniWikiCard({
                       .map((req) => (
                         <div
                           key={req.name}
-                          className="flex items-center gap-1.5 rounded-lg border border-[#2a3449] bg-[#161c29] px-2.5 py-1"
+                          className="inline-flex items-center gap-1.5 rounded border border-[#c5a059]/20 bg-[#181512] px-2.5 py-1"
                         >
-                          <span className="text-xs text-slate-400">{req.name}</span>
-                          <span className="font-mono-num text-xs font-semibold text-slate-100">
+                          <span className="text-xs text-[#a3998b]">{req.name}</span>
+                          <span className="font-mono-num text-xs font-semibold text-[#efe8db]">
                             {req.amount}
                           </span>
                         </div>
                       ))
                   ) : (
-                    <span className="text-xs text-slate-500">No stat requirements</span>
+                    <span className="text-xs text-[#787064]">No stat requirements</span>
                   )}
                 </div>
               </div>
@@ -285,11 +271,11 @@ export function MiniWikiCard({
           </>
         )}
 
-        {/* BOSS DETAILS */}
+        {/* BOSS DROPS */}
         {entry.kind === 'bosses' && (
-          <div className="rounded-xl border border-[#252e42] bg-[#0f131d] p-4">
-            <div className="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              <Trophy size={13} className="text-[#e5c158]" />
+          <div className="py-4">
+            <div className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9b9183]">
+              <Trophy size={12} className="text-[#c5a059]" />
               Boss Drops &amp; Spoils
             </div>
             {entry.drops.length > 0 ? (
@@ -297,34 +283,36 @@ export function MiniWikiCard({
                 {entry.drops.map((drop, i) => (
                   <li
                     key={`${drop}-${i}`}
-                    className="flex items-center gap-2 text-xs text-slate-200"
+                    className="flex items-center gap-2.5 text-xs text-[#e2d9ca]"
                   >
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#d4af37]" />
+                    <span className="h-1 w-1 shrink-0 rounded-full bg-[#c5a059]" />
                     <span>{drop}</span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-xs text-slate-500">No drops recorded.</p>
+              <p className="text-xs text-[#787064]">No drops recorded.</p>
             )}
           </div>
         )}
 
         {/* TALISMAN / ITEM EFFECT */}
         {(entry.kind === 'talismans' || entry.kind === 'items') && (
-          <div className="rounded-xl border border-[#2c354c] bg-[#101521] p-4">
-            <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#e5c158]">
-              <Sparkles size={13} />
+          <div className="py-4">
+            <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#dfc07b]">
+              <Sparkles size={12} />
               In-Game Effect
             </div>
-            <p className="text-sm leading-relaxed text-slate-200">{entry.effect}</p>
+            <p className="text-sm leading-relaxed text-[#efe8db]">{entry.effect}</p>
           </div>
         )}
 
-        {/* Static map note if available */}
+        {/* Static map note */}
         {mapPin?.detail && (
-          <div className="rounded-xl border border-[#d4af37]/25 bg-[#1b1811] px-3.5 py-2.5 text-xs text-[#e8d59b]">
-            <strong className="font-semibold text-[#f3d780]">Acquisition / Map Note: </strong>
+          <div className="py-3.5 text-xs leading-relaxed text-[#dec995]">
+            <span className="font-semibold uppercase tracking-wider text-[#c5a059]">
+              Location Note:{' '}
+            </span>
             {mapPin.detail}
           </div>
         )}

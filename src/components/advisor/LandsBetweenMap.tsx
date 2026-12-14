@@ -49,45 +49,45 @@ export function LandsBetweenMap({
     null;
 
   return (
-    <div className="flex flex-col rounded-2xl border border-[#262f42] bg-[#121620] p-4 shadow-lg shadow-black/35 sm:p-5">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <div className="flex flex-col rounded-md border border-[#c5a059]/22 bg-[#13110f] p-4 sm:p-5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#c5a059]/15 pb-3">
         <div>
-          <h3 className="font-display flex items-center gap-2 text-base font-semibold text-[#f1da93]">
-            <MapPin size={16} className="text-[#d4af37]" />
-            Lands Between Tactical Map
+          <h3 className="font-display flex items-center gap-2 text-base font-semibold text-[#ead5a1]">
+            <MapPin size={15} className="text-[#c5a059]" />
+            Lands Between Tactical Chart
           </h3>
-          <p className="text-xs text-slate-400">
-            Static cartographic chart with percentage-based (%) boss &amp; weapon drop highlights.
+          <p className="mt-0.5 text-xs text-[#9b9183]">
+            Percentage-positioned boss arenas and armament drop markers.
           </p>
         </div>
 
         {/* Legend */}
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-300">
+        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#cfc5b5]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
             Good
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.7)]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
             Neutral
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-rose-400 shadow-[0_0_8px_rgba(248,113,113,0.7)]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
             Bad
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Star size={12} className="fill-[#f3d780] text-[#f3d780]" />
-            Weapon / Drop
+            <Star size={12} className="fill-[#e2c484] text-[#e2c484]" />
+            Drop
           </span>
         </div>
       </div>
 
-      {/* Static Map Image + Pure Percentage-Positioned Markers */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#2c364c] bg-[#090d14]">
+      {/* Static Map Image + Pure Percentage-Positioned Markers (locked 4:3 aspect ratio across all viewports) */}
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded border border-[#c5a059]/25 bg-[#0a0908]">
         <img
           src={getMapImagePath()}
           alt="Static cartographic map of The Lands Between"
-          className="h-full w-full select-none object-cover"
+          className="block h-full w-full select-none object-fill"
           draggable={false}
         />
 
@@ -95,7 +95,7 @@ export function LandsBetweenMap({
           const isSelected = activeMarker?.id === marker.id;
           const isWeapon = marker.kind === 'weapon';
           const colorClasses = isWeapon
-            ? 'border-[#f7e19c] bg-[#d4af37] text-[#090b10]'
+            ? 'border-[#f7e19c] bg-[#c5a059] text-[#0b0a09]'
             : marker.tier === 'good'
               ? 'border-emerald-200 bg-emerald-500 text-emerald-950'
               : marker.tier === 'bad'
@@ -118,7 +118,7 @@ export function LandsBetweenMap({
               {isSelected && (
                 <span
                   aria-hidden="true"
-                  className="pin-pulse pointer-events-none absolute left-1/2 top-1/2 h-7 w-7 rounded-full border-2 border-[#f3d780]"
+                  className="pin-pulse pointer-events-none absolute left-1/2 top-1/2 h-7 w-7 rounded-full border-2 border-[#e2c484]"
                 />
               )}
               <button
@@ -126,8 +126,10 @@ export function LandsBetweenMap({
                 onClick={() => onSelectMarker(marker.id)}
                 title={`${marker.label} — ${marker.region} (${marker.x}%, ${marker.y}%)`}
                 aria-label={`Highlight ${marker.label} in ${marker.region}`}
-                className={`relative flex items-center justify-center rounded-full border-2 shadow-lg shadow-black/70 transition-transform ${
-                  isSelected ? 'h-6 w-6 scale-110 ring-2 ring-[#f3d780]/70' : 'h-4 w-4 hover:scale-125'
+                className={`relative flex items-center justify-center rounded-full border-2 shadow-lg shadow-black/75 transition-transform ${
+                  isSelected
+                    ? 'h-6 w-6 scale-110 ring-2 ring-[#e2c484]/75'
+                    : 'h-4 w-4 hover:scale-125'
                 } ${colorClasses}`}
               >
                 {isWeapon ? (
@@ -141,27 +143,27 @@ export function LandsBetweenMap({
         })}
       </div>
 
-      {/* Selected Pin Info Strip */}
+      {/* Selected Pin Editorial Info Footer (no nested box-in-box) */}
       {activeMarker && (
-        <div className="mt-3 rounded-xl border border-[#2a3449] bg-[#0e121b] p-3.5">
+        <div className="mt-3 border-t border-[#c5a059]/18 pt-3">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-semibold text-[#f5dfa0]">{activeMarker.label}</span>
-                <span className="rounded-full border border-[#2b354b] bg-[#161c29] px-2 py-0.5 text-[10px] font-medium text-slate-300">
-                  {activeMarker.region}
+                <span className="font-display text-sm font-semibold text-[#f0dca8]">
+                  {activeMarker.label}
                 </span>
-                <span className="font-mono-num text-[10px] text-slate-500">
+                <span className="text-xs text-[#a3998b]">{activeMarker.region}</span>
+                <span className="font-mono-num text-[10px] text-[#787064]">
                   ({activeMarker.x}%, {activeMarker.y}%)
                 </span>
                 {activeMarker.tier && (
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
+                    className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase ${
                       activeMarker.tier === 'good'
-                        ? 'bg-emerald-500/15 text-emerald-300'
+                        ? 'border-emerald-500/30 bg-emerald-950/35 text-emerald-300'
                         : activeMarker.tier === 'bad'
-                          ? 'bg-rose-500/15 text-rose-300'
-                          : 'bg-amber-500/15 text-amber-300'
+                          ? 'border-rose-500/30 bg-rose-950/35 text-rose-300'
+                          : 'border-amber-500/30 bg-amber-950/35 text-amber-300'
                     }`}
                   >
                     {activeMarker.tier} Matchup
@@ -169,22 +171,22 @@ export function LandsBetweenMap({
                 )}
               </div>
               {activeMarker.tacticalNote && (
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#cfc5b5]">
                   {activeMarker.tacticalNote}
                 </p>
               )}
               {activeMarker.detail && (
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#cfc5b5]">
                   {activeMarker.detail}
                 </p>
               )}
               {activeMarker.drops && activeMarker.drops.length > 0 && (
-                <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
-                  <span className="font-semibold text-slate-300">Drops:</span>
+                <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-[#a3998b]">
+                  <span className="font-semibold text-[#d8cfc0]">Drops:</span>
                   {activeMarker.drops.slice(0, 4).map((drop, idx) => (
                     <span
                       key={`${drop}-${idx}`}
-                      className="rounded bg-[#171d2a] px-2 py-0.5 text-slate-300"
+                      className="rounded border border-[#c5a059]/15 bg-[#1a1714] px-2 py-0.5 text-[#dfd6c7]"
                     >
                       {drop}
                     </span>
@@ -197,7 +199,7 @@ export function LandsBetweenMap({
                 type="button"
                 onClick={() => onSelectMarker(null)}
                 aria-label="Clear pin highlight"
-                className="rounded-lg p-1 text-slate-500 transition hover:bg-[#1a2132] hover:text-slate-200"
+                className="rounded p-1 text-[#8f8577] transition hover:bg-[#1d1915] hover:text-[#efe8db]"
               >
                 <X size={14} />
               </button>

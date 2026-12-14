@@ -94,7 +94,7 @@ export function CustomSelect<T extends string = string>({
       {label && (
         <label
           htmlFor={id}
-          className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-400"
+          className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#a3998b]"
         >
           {label}
         </label>
@@ -108,26 +108,26 @@ export function CustomSelect<T extends string = string>({
         disabled={disabled}
         onClick={() => setOpen((v) => !v)}
         onKeyDown={handleKeyDown}
-        className={`flex w-full items-center justify-between gap-2.5 rounded-xl border bg-[#10141d] px-3.5 py-2.5 text-left text-sm text-slate-100 transition focus:outline-none disabled:opacity-55 ${
+        className={`flex min-h-[42px] w-full items-center justify-between gap-2.5 rounded-md border bg-[#0f0d0b] px-3 py-2 text-left text-sm text-[#efe8db] transition focus:outline-none disabled:opacity-55 ${
           open
-            ? 'border-[#d4af37]/75 ring-2 ring-[#d4af37]/20'
-            : 'border-[#2a3347] hover:border-[#d4af37]/50'
+            ? 'border-[#c5a059]/70 ring-1 ring-[#c5a059]/25'
+            : 'border-[#c5a059]/20 hover:border-[#c5a059]/45'
         }`}
       >
         <div className="flex min-w-0 items-center gap-2">
-          <span className="truncate font-medium text-slate-100">
+          <span className="truncate font-medium text-[#efe8db]">
             {selectedOption?.label ?? 'Select...'}
           </span>
           {selectedOption?.badge && (
-            <span className="font-mono-num shrink-0 rounded-md border border-[#d4af37]/30 bg-[#1e1a12] px-1.5 py-0.5 text-[10px] font-semibold text-[#efd077]">
+            <span className="font-mono-num shrink-0 rounded border border-[#c5a059]/30 bg-[#1e1a14] px-1.5 py-0.5 text-[10px] font-semibold text-[#e2c484]">
               {selectedOption.badge}
             </span>
           )}
         </div>
         <ChevronDown
-          size={16}
+          size={15}
           className={`shrink-0 transition-transform ${
-            open ? 'rotate-180 text-[#e8c96b]' : 'text-slate-400'
+            open ? 'rotate-180 text-[#dfc07b]' : 'text-[#8c8274]'
           }`}
         />
       </button>
@@ -136,7 +136,7 @@ export function CustomSelect<T extends string = string>({
         <div
           role="listbox"
           aria-labelledby={id}
-          className="absolute left-0 right-0 z-40 mt-2 max-h-72 overflow-y-auto rounded-xl border border-[#2f3a52] bg-[#121722] p-1.5 shadow-2xl shadow-black/80"
+          className="er-dropdown-menu absolute left-0 right-0 z-50 mt-1.5 rounded-md border border-[#c5a059]/35 bg-[#151310] p-1 shadow-2xl shadow-black/85"
         >
           {options.map((opt, idx) => {
             const isSelected = opt.value === value;
@@ -152,28 +152,28 @@ export function CustomSelect<T extends string = string>({
                   onChange(opt.value);
                   setOpen(false);
                 }}
-                className={`flex w-full items-center justify-between gap-2.5 rounded-lg px-3 py-2 text-left transition ${
+                className={`flex min-h-[40px] w-full items-center justify-between gap-2.5 rounded px-2.5 py-2 text-left transition ${
                   isSelected
-                    ? 'bg-[#d4af37]/18 text-[#f7e19c] shadow-[inset_0_0_0_1px_rgba(212,175,55,0.38)]'
+                    ? 'bg-[#262018] text-[#f2dfa9] shadow-[inset_2px_0_0_#c5a059]'
                     : isFocused
-                      ? 'bg-[#1c2334] text-[#f3d988]'
-                      : 'text-slate-200 hover:bg-[#1b2232] hover:text-[#f3d988]'
+                      ? 'bg-[#1d1915] text-[#e9d29c]'
+                      : 'text-[#ddd5c7] hover:bg-[#1d1915] hover:text-[#e9d29c]'
                 }`}
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <span className="truncate text-xs font-semibold sm:text-sm">{opt.label}</span>
                     {opt.badge && (
-                      <span className="font-mono-num shrink-0 rounded bg-[#0c1018] px-1.5 py-0.5 text-[10px] font-medium text-[#e5c158]">
+                      <span className="font-mono-num shrink-0 rounded bg-[#0d0b09] px-1.5 py-0.5 text-[10px] font-medium text-[#d8b772]">
                         {opt.badge}
                       </span>
                     )}
                   </div>
                   {opt.sublabel && (
-                    <div className="mt-0.5 truncate text-[11px] text-slate-400">{opt.sublabel}</div>
+                    <div className="mt-0.5 truncate text-[11px] text-[#9b9183]">{opt.sublabel}</div>
                   )}
                 </div>
-                {isSelected && <Check size={14} className="shrink-0 text-[#e8c96b]" />}
+                {isSelected && <Check size={14} className="shrink-0 text-[#dfc07b]" />}
               </button>
             );
           })}
@@ -195,30 +195,30 @@ const FALLBACK_STYLES: Record<
 > = {
   bosses: {
     label: 'Boss',
-    gradient: 'from-[#28161c] via-[#17141f] to-[#0d1017]',
+    gradient: 'from-[#261616] via-[#171211] to-[#0d0b0a]',
     ring: 'border-rose-400/25',
     iconColor: 'text-rose-300/80',
     Icon: Skull,
   },
   weapons: {
     label: 'Weapon',
-    gradient: 'from-[#262013] via-[#171923] to-[#0d1017]',
-    ring: 'border-[#d4af37]/30',
-    iconColor: 'text-[#e5c158]/85',
+    gradient: 'from-[#241e14] via-[#171410] to-[#0d0b0a]',
+    ring: 'border-[#c5a059]/30',
+    iconColor: 'text-[#dfc07b]/85',
     Icon: Swords,
   },
   talismans: {
     label: 'Talisman',
-    gradient: 'from-[#1a1a30] via-[#151826] to-[#0d1017]',
-    ring: 'border-indigo-400/30',
-    iconColor: 'text-indigo-300/85',
+    gradient: 'from-[#201c28] via-[#161419] to-[#0d0b0a]',
+    ring: 'border-amber-300/25',
+    iconColor: 'text-[#d8c49a]/85',
     Icon: Sparkles,
   },
   items: {
     label: 'Item',
-    gradient: 'from-[#13241f] via-[#141a24] to-[#0d1017]',
+    gradient: 'from-[#18211b] via-[#141613] to-[#0d0b0a]',
     ring: 'border-emerald-400/25',
-    iconColor: 'text-emerald-300/80',
+    iconColor: 'text-emerald-300/75',
     Icon: Package,
   },
 };
@@ -245,11 +245,11 @@ export function EntityImage({
   const FallbackIcon = styleMeta.Icon;
 
   const containerClasses = {
-    xs: 'h-9 w-9 rounded-lg',
-    sm: isPortraitCover ? 'h-16 w-20 rounded-xl' : 'h-16 w-16 rounded-xl',
-    md: isPortraitCover ? 'h-20 w-24 rounded-xl' : 'h-20 w-20 rounded-xl',
-    lg: isPortraitCover ? 'h-32 w-40 sm:h-36 sm:w-48 rounded-2xl' : 'h-28 w-28 sm:h-32 sm:w-32 rounded-2xl',
-    banner: 'aspect-[16/9] w-full rounded-xl',
+    xs: 'h-9 w-9 rounded',
+    sm: isPortraitCover ? 'h-16 w-20 rounded-md' : 'h-16 w-16 rounded-md',
+    md: isPortraitCover ? 'h-20 w-24 rounded-md' : 'h-20 w-20 rounded-md',
+    lg: isPortraitCover ? 'h-32 w-40 sm:h-36 sm:w-48 rounded-md' : 'h-28 w-28 sm:h-32 sm:w-32 rounded-md',
+    banner: 'aspect-[16/9] w-full rounded-md',
   }[size];
 
   const paddingClasses = isPortraitCover
@@ -263,22 +263,22 @@ export function EntityImage({
       }[size];
 
   const fallbackIconSize = {
-    xs: 16,
-    sm: 24,
-    md: 28,
-    lg: 38,
-    banner: 44,
+    xs: 15,
+    sm: 22,
+    md: 26,
+    lg: 36,
+    banner: 42,
   }[size];
 
   const showImage = Boolean(src) && !failed;
 
   return (
     <div
-      className={`relative flex shrink-0 items-center justify-center overflow-hidden border border-[#2a3449] bg-gradient-to-br ${
+      className={`relative flex shrink-0 items-center justify-center overflow-hidden border border-[#c5a059]/22 bg-gradient-to-br ${
         showImage
           ? isPortraitCover
-            ? 'from-[#111520] to-[#0a0d14]'
-            : 'from-[#1a2130] via-[#131824] to-[#0c1018]'
+            ? 'from-[#14110e] to-[#0b0a09]'
+            : 'from-[#1d1915] via-[#14120f] to-[#0c0a09]'
           : styleMeta.gradient
       } ${containerClasses} ${showImage ? paddingClasses : 'p-0'}`}
     >
@@ -287,7 +287,7 @@ export function EntityImage({
           {!isPortraitCover && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(212,175,55,0.12),transparent_68%)]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(197,160,89,0.12),transparent_68%)]"
             />
           )}
           <img
@@ -298,29 +298,28 @@ export function EntityImage({
             className={
               isPortraitCover
                 ? 'h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105'
-                : 'relative z-10 h-full w-full scale-[1.04] object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.75)]'
+                : 'relative z-10 h-full w-full scale-[1.04] object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.8)]'
             }
           />
           {isPortraitCover && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
             />
           )}
         </>
       ) : (
-        /* Sleek themed emblem placeholder when API image is missing or broken */
         <div className="relative flex h-full w-full flex-col items-center justify-center gap-1 text-center">
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute h-[76%] w-[76%] max-h-24 max-w-24 rounded-full border ${styleMeta.ring} bg-white/[0.02]`}
+            className={`pointer-events-none absolute h-[74%] w-[74%] max-h-24 max-w-24 rounded-full border ${styleMeta.ring} bg-white/[0.015]`}
           />
           <FallbackIcon
             size={fallbackIconSize}
-            className={`relative z-10 ${styleMeta.iconColor} drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]`}
+            className={`relative z-10 ${styleMeta.iconColor} drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]`}
           />
           {size !== 'xs' && (
-            <span className="relative z-10 text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-300/75">
+            <span className="font-display relative z-10 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#cfc5b5]/75">
               {size === 'lg' || size === 'banner' ? `${styleMeta.label} Archive` : styleMeta.label}
             </span>
           )}
@@ -342,8 +341,8 @@ export function ErrorBanner({
   return (
     <div
       role="alert"
-      className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/35 bg-rose-950/30 text-rose-100 ${
-        compact ? 'px-3.5 py-2.5 text-xs' : 'px-4 py-3.5 text-sm'
+      className={`flex flex-wrap items-center justify-between gap-3 rounded-md border border-rose-500/35 bg-rose-950/30 text-rose-100 ${
+        compact ? 'px-3.5 py-2.5 text-xs' : 'px-4 py-3 text-sm'
       }`}
     >
       <div className="flex items-center gap-2.5">
@@ -354,7 +353,7 @@ export function ErrorBanner({
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-rose-400/40 bg-rose-500/20 px-3 py-1.5 text-xs font-medium text-rose-100 transition hover:bg-rose-500/30"
+          className="inline-flex items-center gap-1.5 rounded border border-rose-400/40 bg-rose-500/20 px-3 py-1.5 text-xs font-medium text-rose-100 transition hover:bg-rose-500/30"
         >
           <RefreshCw size={13} />
           Retry
@@ -366,16 +365,16 @@ export function ErrorBanner({
 
 export function LoadingGrid({ count = 6 }: { count?: number }) {
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Loading entries">
+    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2" aria-label="Loading entries">
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="flex animate-pulse items-center gap-3.5 rounded-xl border border-[#232b3d] bg-[#141924] p-3.5"
+          className="flex animate-pulse items-center gap-3.5 rounded-md border border-[#c5a059]/15 bg-[#13110f] p-3"
         >
-          <div className="h-16 w-16 shrink-0 rounded-xl bg-[#202738]" />
+          <div className="h-16 w-16 shrink-0 rounded-md bg-[#1f1b17]" />
           <div className="min-w-0 flex-1 space-y-2">
-            <div className="h-3.5 w-3/4 rounded bg-[#232b3d]" />
-            <div className="h-3 w-1/2 rounded bg-[#1b2232]" />
+            <div className="h-3.5 w-3/4 rounded bg-[#231f1a]" />
+            <div className="h-3 w-1/2 rounded bg-[#1a1713]" />
           </div>
         </div>
       ))}
@@ -455,7 +454,7 @@ export function WeaponPicker({
   return (
     <div className="relative" ref={containerRef}>
       {label && (
-        <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-400">
+        <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#a3998b]">
           {label}
         </label>
       )}
@@ -463,10 +462,10 @@ export function WeaponPicker({
         type="button"
         disabled={loading && weapons.length === 0}
         onClick={() => setOpen((v) => !v)}
-        className={`flex w-full items-center justify-between gap-2.5 rounded-xl border bg-[#10141d] px-3 py-1.5 text-left text-sm text-slate-100 transition focus:outline-none disabled:opacity-60 ${
+        className={`flex min-h-[42px] w-full items-center justify-between gap-2.5 rounded-md border bg-[#0f0d0b] px-2.5 py-1.5 text-left text-sm text-[#efe8db] transition focus:outline-none disabled:opacity-60 ${
           open
-            ? 'border-[#d4af37]/75 ring-2 ring-[#d4af37]/20'
-            : 'border-[#2a3347] hover:border-[#d4af37]/50'
+            ? 'border-[#c5a059]/70 ring-1 ring-[#c5a059]/25'
+            : 'border-[#c5a059]/20 hover:border-[#c5a059]/45'
         }`}
       >
         <div className="flex min-w-0 items-center gap-2.5">
@@ -479,12 +478,14 @@ export function WeaponPicker({
                 size="xs"
               />
               <div className="min-w-0">
-                <div className="truncate font-medium text-slate-100">{selectedWeapon.name}</div>
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                <div className="font-display truncate text-xs font-semibold text-[#efe8db] sm:text-sm">
+                  {selectedWeapon.name}
+                </div>
+                <div className="flex items-center gap-1.5 text-[11px] text-[#9b9183]">
                   <span className="truncate">{selectedWeapon.category}</span>
                   {selectedScaling.length > 0 && (
-                    <span className="font-mono-num text-[#e5c158]">
-                      •{' '}
+                    <span className="font-mono-num text-[#dfc07b]">
+                      ·{' '}
                       {selectedScaling
                         .slice(0, 2)
                         .map((s) => `${s.stat.slice(0, 3).toUpperCase()} ${s.grade}`)
@@ -495,46 +496,46 @@ export function WeaponPicker({
               </div>
             </>
           ) : (
-            <span className="flex items-center gap-2 py-1.5 text-slate-400">
-              <Shield size={15} className="text-slate-500" />
+            <span className="flex items-center gap-2 py-1 text-[#9b9183]">
+              <Shield size={15} className="text-[#787064]" />
               {loading ? 'Loading weapons...' : 'Select a weapon'}
             </span>
           )}
         </div>
         <ChevronDown
-          size={16}
+          size={15}
           className={`shrink-0 transition-transform ${
-            open ? 'rotate-180 text-[#e8c96b]' : 'text-slate-400'
+            open ? 'rotate-180 text-[#dfc07b]' : 'text-[#8c8274]'
           }`}
         />
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 z-40 mt-2 overflow-hidden rounded-xl border border-[#2f3a52] bg-[#121722] shadow-2xl shadow-black/80">
-          <div className="flex items-center gap-2 border-b border-[#252e42] bg-[#0e121b] px-3 py-2">
-            <Search size={14} className="shrink-0 text-slate-400" />
+        <div className="absolute left-0 right-0 z-50 mt-1.5 overflow-hidden rounded-md border border-[#c5a059]/35 bg-[#151310] shadow-2xl shadow-black/85">
+          <div className="flex items-center gap-2 border-b border-[#c5a059]/20 bg-[#0f0d0b] px-3 py-2">
+            <Search size={14} className="shrink-0 text-[#9b9183]" />
             <input
               ref={inputRef}
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={placeholder}
-              className="w-full bg-transparent text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none"
+              className="w-full bg-transparent text-xs text-[#efe8db] placeholder:text-[#787064] focus:outline-none"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className="text-slate-400 hover:text-slate-200"
+                className="text-[#9b9183] hover:text-[#efe8db]"
                 aria-label="Clear weapon filter"
               >
                 <X size={14} />
               </button>
             )}
           </div>
-          <div className="max-h-72 overflow-y-auto p-1.5">
+          <div className="er-dropdown-menu p-1">
             {filtered.length === 0 ? (
-              <div className="px-3 py-6 text-center text-xs text-slate-400">
+              <div className="px-3 py-6 text-center text-xs text-[#9b9183]">
                 No weapons match &ldquo;{query}&rdquo;.
               </div>
             ) : (
@@ -549,10 +550,10 @@ export function WeaponPicker({
                       onSelect(weapon);
                       setOpen(false);
                     }}
-                    className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition ${
+                    className={`flex min-h-[42px] w-full items-center gap-2.5 rounded px-2 py-1.5 text-left transition ${
                       isSelected
-                        ? 'bg-[#d4af37]/18 text-[#f7e19c] shadow-[inset_0_0_0_1px_rgba(212,175,55,0.35)]'
-                        : 'text-slate-200 hover:bg-[#1c2334] hover:text-[#f3d988]'
+                        ? 'bg-[#262018] text-[#f2dfa9] shadow-[inset_2px_0_0_#c5a059]'
+                        : 'text-[#ddd5c7] hover:bg-[#1d1915] hover:text-[#e9d29c]'
                     }`}
                   >
                     <EntityImage
@@ -562,9 +563,10 @@ export function WeaponPicker({
                       size="xs"
                     />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-xs font-semibold">{weapon.name}</div>
-                      <div className="truncate text-[11px] text-slate-400">
-                        {weapon.category} • {weapon.weight} wt
+                      <div className="font-display truncate text-xs font-semibold">{weapon.name}</div>
+                      <div className="truncate text-[11px] text-[#9b9183]">
+                        {weapon.category} ·{' '}
+                        <span className="font-mono-num">{weapon.weight} wt</span>
                       </div>
                     </div>
                     {sc.length > 0 && (
@@ -572,7 +574,7 @@ export function WeaponPicker({
                         {sc.slice(0, 2).map((s) => (
                           <span
                             key={s.stat}
-                            className="font-mono-num rounded bg-[#0c1018] px-1.5 py-0.5 text-[10px] font-medium text-[#e5c158]"
+                            className="font-mono-num rounded bg-[#0c0a09] px-1.5 py-0.5 text-[10px] font-medium text-[#d8b772]"
                           >
                             {s.stat.slice(0, 3).toUpperCase()} {s.grade}
                           </span>

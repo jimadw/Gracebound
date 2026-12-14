@@ -113,4 +113,41 @@ describe('Gracebound App end-to-end UI flows (offline bundled data)', () => {
 
     expect(globalThis.fetch).not.toHaveBeenCalled();
   });
+
+  it('opens mobile hamburger drawer, switches modes on click, and auto-closes cleanly', async () => {
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getAllByText('Uchigatana').length).toBeGreaterThan(0);
+    });
+
+    const menuButton = screen.getByRole('button', { name: /Open navigation menu/i });
+    expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+
+    // Open mobile drawer
+    fireEvent.click(menuButton);
+    expect(screen.getByRole('navigation', { name: /Mobile navigation menu/i })).toBeInTheDocument();
+
+    // Select Build Rater inside drawer -> switches mode, auto-closes drawer, and scrolls smoothly to top
+    const drawer = screen.getByRole('navigation', { name: /Mobile navigation menu/i });
+    const raterItem = Array.from(drawer.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('Build Rater')
+    )!;
+    fireEvent.click(raterItem);
+
+    expect(screen.queryByRole('navigation', { name: /Mobile navigation menu/i })).not.toBeInTheDocument();
+    expect(screen.getByText(/Build Rater & Soft-Cap Optimizer/i)).toBeInTheDocument();
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
+
+    // Switching mode from desktop tab also scrolls smoothly to top
+    (window.scrollTo as ReturnType<typeof vi.fn>).mockClear();
+    fireEvent.click(screen.getByRole('tab', { name: /Battle Advisor/i }));
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
+
+    // Re-open drawer and close via Escape key
+    fireEvent.click(screen.getByRole('button', { name: /Open navigation menu/i }));
+    expect(screen.getByRole('navigation', { name: /Mobile navigation menu/i })).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('navigation', { name: /Mobile navigation menu/i })).not.toBeInTheDocument();
+  });
 });

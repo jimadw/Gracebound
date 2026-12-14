@@ -25,7 +25,17 @@ describe('file:// protocol & GitHub Pages relative asset verification', () => {
 
     const cssLink = doc.querySelector('link[rel="stylesheet"][href^="./"]');
     expect(cssLink?.getAttribute('href')).toBe('./assets/app.css');
-    expect(fs.existsSync(path.join(rootDir, 'assets', 'app.css'))).toBe(true);
+    const cssPath = path.join(rootDir, 'assets', 'app.css');
+    expect(fs.existsSync(cssPath)).toBe(true);
+
+    // Verify compiled static CSS contains sticky header, spinner removal, overflow clip, and pointer cursors
+    const builtCss = fs.readFileSync(cssPath, 'utf8');
+    expect(builtCss).toContain('overflow-x:clip');
+    expect(builtCss).toContain('z-index:1000');
+    expect(builtCss).toContain('-webkit-inner-spin-button');
+    expect(builtCss).toContain('appearance:textfield');
+    expect(builtCss).toContain('cursor:pointer');
+    expect(builtCss).toContain('cursor:not-allowed');
 
     // Verify all scripts use relative ./ paths in exact load order and exist on disk
     const scripts = Array.from(doc.querySelectorAll('script[src]')).map((s) =>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type {
   ApiBoss,
   ApiClass,
@@ -34,6 +34,34 @@ const DEFAULT_RATER_STATS: BuildStats = {
 
 export function App() {
   const [activeMode, setActiveMode] = useState<AppMode>('wiki');
+  const mainRef = useRef<HTMLElement>(null);
+
+  const scrollToTop = useCallback(() => {
+    const runScroll = () => {
+      if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      if (mainRef.current) {
+        if (typeof mainRef.current.scrollTo === 'function') {
+          mainRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          mainRef.current.scrollTop = 0;
+        }
+      }
+    };
+    runScroll();
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(runScroll);
+    }
+  }, []);
+
+  const handleModeChange = useCallback(
+    (nextMode: AppMode) => {
+      setActiveMode(nextMode);
+      scrollToTop();
+    },
+    [scrollToTop]
+  );
 
   // Shared Fan API catalogs for Battle Advisor & Build Rater (cached silently in client storage)
   const [weapons, setWeapons] = useState<ApiWeapon[]>([]);
@@ -137,8 +165,7 @@ export function App() {
         `Viewing Battle Advisor with ${entry.name} in mind: "${entry.effect}"`
       );
     }
-    setActiveMode('advisor');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    handleModeChange('advisor');
   };
 
   const handleHighlightOnMap = (entry: WikiEntry) => {
@@ -152,7 +179,7 @@ export function App() {
     setAdvisorContextNote(
       `Highlighted ${entry.name} in ${pin.region} (${pin.x}%, ${pin.y}%) on the Lands Between map.`
     );
-    setActiveMode('advisor');
+    handleModeChange('advisor');
   };
 
   const handleSendBuildToRater = (payload: {
@@ -165,15 +192,17 @@ export function App() {
     if (payload.weapon) {
       setRaterWeapon(payload.weapon);
     }
-    setActiveMode('rater');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    handleModeChange('rater');
   };
 
   return (
     <div className="er-backdrop flex min-h-screen flex-col">
-      <TopNav activeMode={activeMode} onModeChange={setActiveMode} />
+      <TopNav activeMode={activeMode} onModeChange={handleModeChange} />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-7">
+      <main
+        ref={mainRef}
+        className="er-main-shell mx-auto w-full max-w-7xl flex-1 px-4 py-5 sm:px-6 sm:py-6"
+      >
         {activeMode === 'wiki' && (
           <WikiSearchMode
             onOpenInAdvisor={handleOpenInAdvisor}
@@ -223,18 +252,16 @@ export function App() {
         )}
       </main>
 
-      <footer className="border-t border-[#1e2536] bg-[#0a0d14]/80 py-4 text-center text-xs text-slate-500">
+      <footer className="border-t border-[#c5a059]/15 bg-[#0d0c0a]/90 py-4 text-center text-xs text-[#8f8577]">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6">
-          <span>
-            Gracebound — 100% Static Elden Ring Companion
-          </span>
+          <span>Gracebound — 100% Static Elden Ring Companion</span>
           <span>
             Game data provided by{' '}
             <a
               href="https://eldenring.fanapis.com/"
               target="_blank"
               rel="noreferrer"
-              className="text-[#d4af37] underline-offset-2 hover:underline"
+              className="text-[#c5a059] underline-offset-2 hover:underline"
             >
               Elden Ring Fan API
             </a>

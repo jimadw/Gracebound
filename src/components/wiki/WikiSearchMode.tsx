@@ -51,7 +51,7 @@ export function WikiSearchMode({
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setDebouncedQuery(query.trim());
-    }, 260);
+    }, 180);
     return () => window.clearTimeout(timer);
   }, [query]);
 
@@ -90,7 +90,7 @@ export function WikiSearchMode({
 
   const handleSelectEntry = (entry: WikiEntry) => {
     setSelectedEntry(entry);
-    if (window.innerWidth < 1024) {
+    if (window.innerWidth < 1024 && !(window.innerHeight <= 500 && window.innerWidth > window.innerHeight)) {
       setTimeout(() => {
         detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 60);
@@ -100,13 +100,13 @@ export function WikiSearchMode({
   return (
     <section className="space-y-5">
       {/* Search & Filter Controls Bar */}
-      <div className="rounded-2xl border border-[#262f42] bg-[#121620] p-4 shadow-lg shadow-black/30 sm:p-5">
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-1">
-            <h2 className="font-display text-lg font-semibold text-[#f1da93]">
-              Elden Ring Wiki Search
+      <div className="rounded-md border border-[#c5a059]/20 bg-[#13110f] p-4 sm:p-5">
+        <div className="flex flex-col gap-3.5">
+          <div>
+            <h2 className="font-display text-lg font-semibold text-[#ead5a1]">
+              Elden Ring Codex &amp; Wiki Search
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="mt-0.5 text-xs text-[#9b9183]">
               Explore bosses, armaments, talismans, and items across The Lands Between.
             </p>
           </div>
@@ -114,8 +114,8 @@ export function WikiSearchMode({
           {/* Search input */}
           <div className="relative">
             <Search
-              size={17}
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+              size={16}
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8f8577]"
             />
             <input
               type="search"
@@ -123,14 +123,14 @@ export function WikiSearchMode({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search bosses, weapons, items, or talismans (e.g., Uchigatana, Malenia, Erdtree's Favor)..."
               aria-label="Search Elden Ring Wiki"
-              className="w-full rounded-xl border border-[#2c354b] bg-[#0c1018] py-3 pl-10 pr-10 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-[#d4af37] focus:outline-none focus:ring-2 focus:ring-[#d4af37]/20"
+              className="w-full rounded-md border border-[#c5a059]/25 bg-[#0d0b09] py-2.5 pl-10 pr-10 text-sm text-[#efe8db] placeholder:text-[#787064] transition focus:border-[#c5a059]/70 focus:outline-none focus:ring-1 focus:ring-[#c5a059]/25"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear search query"
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 transition hover:bg-[#1b2232] hover:text-slate-100"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[#9b9183] transition hover:bg-[#1f1b17] hover:text-[#efe8db]"
               >
                 <X size={15} />
               </button>
@@ -138,8 +138,8 @@ export function WikiSearchMode({
           </div>
 
           {/* Category pills + quick search suggestions */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Category filters">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#c5a059]/12 pt-3">
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Category filters">
               {FILTER_PILLS.map((pill) => {
                 const Icon = pill.icon;
                 const active = category === pill.id;
@@ -149,10 +149,10 @@ export function WikiSearchMode({
                     type="button"
                     onClick={() => setCategory(pill.id)}
                     aria-pressed={active}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+                    className={`inline-flex min-h-[34px] items-center gap-1.5 rounded border px-3 py-1 text-xs font-semibold transition ${
                       active
-                        ? 'border-[#d4af37]/60 bg-[#d4af37]/15 text-[#f6e09a]'
-                        : 'border-[#273044] bg-[#161c2a] text-slate-300 hover:border-[#3b4764] hover:text-white'
+                        ? 'border-[#c5a059]/60 bg-[#251f16] text-[#f2dfa9]'
+                        : 'border-[#c5a059]/18 bg-[#181512] text-[#b5ab9c] hover:border-[#c5a059]/40 hover:text-[#efe8db]'
                     }`}
                   >
                     <Icon size={13} />
@@ -162,14 +162,14 @@ export function WikiSearchMode({
               })}
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
-              <span className="mr-0.5 text-slate-500">Quick try:</span>
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#9b9183]">
+              <span className="mr-0.5 text-[#787064]">Quick try:</span>
               {QUICK_SEARCHES.map((term) => (
                 <button
                   key={term}
                   type="button"
                   onClick={() => setQuery(term)}
-                  className="rounded-md border border-[#252e42] bg-[#0e121b] px-2 py-0.5 text-slate-300 transition hover:border-[#d4af37]/40 hover:text-[#f2d885]"
+                  className="rounded border border-[#c5a059]/18 bg-[#0f0d0b] px-2 py-0.5 text-[#cbc1b2] transition hover:border-[#c5a059]/45 hover:text-[#f0dca8]"
                 >
                   {term}
                 </button>
@@ -181,21 +181,21 @@ export function WikiSearchMode({
 
       {partialError && <ErrorBanner message={partialError} compact />}
 
-      {/* Main 2-column Master-Detail Layout */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+      {/* Main 2-column Master-Detail Layout (also 2-col in mobile landscape) */}
+      <div className="er-landscape-2col grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
         {/* Results Column */}
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           {error ? (
             <ErrorBanner message={error} onRetry={() => setRetryTick((t) => t + 1)} />
           ) : loading ? (
             <LoadingGrid count={8} />
           ) : entries.length === 0 ? (
-            <div className="rounded-2xl border border-[#262f42] bg-[#121620] p-10 text-center">
-              <Search size={28} className="mx-auto text-slate-500" />
-              <h3 className="mt-3 font-display text-base font-semibold text-slate-200">
+            <div className="rounded-md border border-[#c5a059]/20 bg-[#13110f] p-10 text-center">
+              <Search size={26} className="mx-auto text-[#787064]" />
+              <h3 className="font-display mt-3 text-base font-semibold text-[#efe8db]">
                 No Matching Entries Found
               </h3>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-[#9b9183]">
                 No entries matched &ldquo;{debouncedQuery}&rdquo; in the selected category. Try a
                 shorter keyword or switch to &ldquo;All&rdquo;.
               </p>
@@ -205,13 +205,13 @@ export function WikiSearchMode({
                   setQuery('');
                   setCategory('all');
                 }}
-                className="mt-4 rounded-lg border border-[#d4af37]/40 bg-[#d4af37]/15 px-3.5 py-1.5 text-xs font-semibold text-[#f3d988] hover:bg-[#d4af37]/25"
+                className="mt-4 rounded border border-[#c5a059]/45 bg-[#241e15] px-3.5 py-1.5 text-xs font-semibold text-[#f0dca8] hover:bg-[#2f271b]"
               >
                 Reset Search
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="er-landscape-stack grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {entries.map((entry) => {
                 const isSelected = selectedEntry?.id === entry.id;
                 return (
@@ -219,10 +219,10 @@ export function WikiSearchMode({
                     key={`${entry.kind}-${entry.id}`}
                     type="button"
                     onClick={() => handleSelectEntry(entry)}
-                    className={`group flex items-center gap-3.5 rounded-xl border p-3 text-left transition ${
+                    className={`group flex min-w-0 items-center gap-3 rounded-md border p-2.5 text-left transition ${
                       isSelected
-                        ? 'border-[#d4af37]/65 bg-gradient-to-br from-[#201d15] to-[#151a26] shadow-[0_0_0_1px_rgba(212,175,55,0.2)]'
-                        : 'border-[#252e42] bg-[#131823] hover:border-[#3a4663] hover:bg-[#171d2b]'
+                        ? 'border-[#c5a059]/60 bg-[#1f1a14] shadow-[inset_2px_0_0_#c5a059]'
+                        : 'border-[#c5a059]/16 bg-[#13110f] hover:border-[#c5a059]/38 hover:bg-[#1a1714]'
                     }`}
                   >
                     <EntityImage
@@ -233,7 +233,7 @@ export function WikiSearchMode({
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="truncate text-[10px] font-semibold uppercase tracking-wider text-[#d4af37]/85">
+                        <span className="truncate text-[10px] font-semibold uppercase tracking-wider text-[#c5a059]">
                           {entry.kind === 'bosses'
                             ? 'Boss'
                             : entry.kind === 'weapons'
@@ -243,19 +243,19 @@ export function WikiSearchMode({
                                 : entry.type || 'Item'}
                         </span>
                         {entry.kind === 'weapons' && entry.weight > 0 && (
-                          <span className="font-mono-num shrink-0 text-[10px] text-slate-400">
+                          <span className="font-mono-num shrink-0 text-[10px] text-[#8f8577]">
                             {entry.weight} wt
                           </span>
                         )}
                       </div>
-                      <div className="mt-0.5 truncate text-sm font-semibold text-slate-100 group-hover:text-[#f5dfa0]">
+                      <div className="font-display mt-0.5 truncate text-sm font-semibold text-[#efe8db] group-hover:text-[#f2dfa9]">
                         {entry.name}
                       </div>
-                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-400">
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#9d9384]">
                         {entry.kind === 'bosses' ? (
                           <span className="inline-flex items-center gap-1">
-                            <MapPin size={11} className="shrink-0 text-slate-500" />
-                            {entry.location}
+                            <MapPin size={11} className="shrink-0 text-[#8f8577]" />
+                            <span className="truncate">{entry.location}</span>
                           </span>
                         ) : entry.kind === 'talismans' || entry.kind === 'items' ? (
                           entry.effect || entry.description
@@ -272,7 +272,7 @@ export function WikiSearchMode({
         </div>
 
         {/* Sticky Mini-Wiki Detail Column */}
-        <div ref={detailRef} className="lg:sticky lg:top-24 lg:col-span-5">
+        <div ref={detailRef} className="min-w-0 lg:sticky lg:top-20 lg:col-span-5">
           <MiniWikiCard
             entry={selectedEntry}
             onOpenInAdvisor={onOpenInAdvisor}
