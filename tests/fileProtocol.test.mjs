@@ -18,14 +18,16 @@ describe('file:// protocol & GitHub Pages relative asset verification', () => {
 
     const doc = dom.window.document;
 
-    // Verify favicon & stylesheet use relative ./ paths and exist on disk
+    const stripQuery = (ref) => ref.split('?')[0];
+
+    // Verify favicon & stylesheet use relative ./ paths with cache-busting ?v=2 and exist on disk
     const iconLink = doc.querySelector('link[rel="icon"]');
-    expect(iconLink?.getAttribute('href')).toBe('./favicon.svg');
-    expect(fs.existsSync(path.join(rootDir, 'favicon.svg'))).toBe(true);
+    expect(iconLink?.getAttribute('href')).toBe('./favicon.svg?v=2');
+    expect(fs.existsSync(path.join(rootDir, stripQuery(iconLink.getAttribute('href')).slice(2)))).toBe(true);
 
     const cssLink = doc.querySelector('link[rel="stylesheet"][href^="./"]');
-    expect(cssLink?.getAttribute('href')).toBe('./assets/app.css');
-    const cssPath = path.join(rootDir, 'assets', 'app.css');
+    expect(cssLink?.getAttribute('href')).toBe('./assets/app.css?v=2');
+    const cssPath = path.join(rootDir, stripQuery(cssLink.getAttribute('href')).slice(2));
     expect(fs.existsSync(cssPath)).toBe(true);
 
     // Verify compiled static CSS contains sticky header, spinner removal, overflow clip, and pointer cursors
@@ -37,19 +39,19 @@ describe('file:// protocol & GitHub Pages relative asset verification', () => {
     expect(builtCss).toContain('cursor:pointer');
     expect(builtCss).toContain('cursor:not-allowed');
 
-    // Verify all scripts use relative ./ paths in exact load order and exist on disk
+    // Verify all scripts use relative ./ paths with ?v=2 in exact load order and exist on disk
     const scripts = Array.from(doc.querySelectorAll('script[src]')).map((s) =>
       s.getAttribute('src')
     );
     expect(scripts).toEqual([
-      './data/fanapi-bundle.js',
-      './data/app-data.js',
-      './assets/app.js',
+      './data/fanapi-bundle.js?v=2',
+      './data/app-data.js?v=2',
+      './assets/app.js?v=2',
     ]);
 
     for (const relSrc of scripts) {
       expect(relSrc?.startsWith('./')).toBe(true);
-      expect(fs.existsSync(path.join(rootDir, relSrc.slice(2)))).toBe(true);
+      expect(fs.existsSync(path.join(rootDir, stripQuery(relSrc).slice(2)))).toBe(true);
     }
 
     // Verify static map referenced in APP_DATA exists on disk
@@ -63,9 +65,9 @@ describe('file:// protocol & GitHub Pages relative asset verification', () => {
       throw new Error('Network/file fetch blocked in file:// test');
     });
 
-    // Execute the 3 classic <script> files sequentially in the JSDOM window
+    // Execute the 3 classic <script> files sequentially in the JSDOM window (ignoring query string like file:// browsers)
     for (const relSrc of scripts) {
-      const code = fs.readFileSync(path.join(rootDir, relSrc.slice(2)), 'utf8');
+      const code = fs.readFileSync(path.join(rootDir, stripQuery(relSrc).slice(2)), 'utf8');
       dom.window.eval(code);
     }
 
