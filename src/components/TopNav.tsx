@@ -1,5 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BookOpen, Compass, Gauge, Menu, Sparkles, X } from 'lucide-react';
+import {
+  BookOpen,
+  ChevronDown,
+  Compass,
+  ExternalLink,
+  Gauge,
+  Menu,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import type { AppMode } from '../types/eldenRing';
 
 interface TopNavProps {
@@ -33,24 +42,61 @@ const MODES: Array<{
   },
 ];
 
+interface CompanionWorld {
+  id: string;
+  name: string;
+  subtitle: string;
+  href?: string;
+  status: 'live' | 'soon';
+}
+
+const COMPANION_WORLDS: CompanionWorld[] = [
+  {
+    id: 'shellbound',
+    name: 'Shellbound',
+    subtitle: 'Hollow Knight',
+    href: 'https://jimadw.github.io/Shellbound/',
+    status: 'live',
+  },
+  {
+    id: 'blasphemous',
+    name: 'Blasphemous 1 & 2',
+    subtitle: 'Cvstodia',
+    status: 'soon',
+  },
+  {
+    id: 'dark-souls',
+    name: 'Dark Souls Trilogy',
+    subtitle: 'Lordran · Drangleic · Lothric',
+    status: 'soon',
+  },
+];
+
 export function TopNav({ activeMode, onModeChange }: TopNavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [worldMenuOpen, setWorldMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const worldMenuRef = useRef<HTMLDivElement>(null);
 
   const activeModeObj = MODES.find((m) => m.id === activeMode) ?? MODES[0];
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !worldMenuOpen) return;
 
     function handlePointerDown(e: MouseEvent | TouchEvent) {
-      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (menuOpen && headerRef.current && !headerRef.current.contains(target)) {
         setMenuOpen(false);
+      }
+      if (worldMenuOpen && worldMenuRef.current && !worldMenuRef.current.contains(target)) {
+        setWorldMenuOpen(false);
       }
     }
 
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         setMenuOpen(false);
+        setWorldMenuOpen(false);
       }
     }
 
@@ -62,11 +108,12 @@ export function TopNav({ activeMode, onModeChange }: TopNavProps) {
       document.removeEventListener('touchstart', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [menuOpen]);
+  }, [menuOpen, worldMenuOpen]);
 
   const handleSelectMode = (mode: AppMode) => {
     onModeChange(mode);
     setMenuOpen(false);
+    setWorldMenuOpen(false);
   };
 
   return (
@@ -119,11 +166,92 @@ export function TopNav({ activeMode, onModeChange }: TopNavProps) {
           })}
         </nav>
 
-        {/* Subtle desktop region label */}
-        <div className="hidden items-center lg:flex">
-          <span className="font-display border-l border-[#c5a059]/25 pl-3 text-[11px] uppercase tracking-[0.14em] text-[#b49b69]">
-            The Lands Between
-          </span>
+        {/* Minimalist Editorial World-Switcher Dropdown (Desktop) */}
+        <div ref={worldMenuRef} className="relative hidden items-center lg:flex">
+          <button
+            type="button"
+            aria-expanded={worldMenuOpen}
+            aria-haspopup="menu"
+            aria-label="Switch companion world (Current: The Lands Between)"
+            onClick={() => setWorldMenuOpen((prev) => !prev)}
+            className={`font-display inline-flex cursor-pointer items-center gap-1.5 border-l border-[#c5a059]/25 bg-transparent py-1 pl-3 text-[11px] uppercase tracking-[0.14em] transition-colors focus:outline-none ${
+              worldMenuOpen
+                ? 'text-[#ead5a1]'
+                : 'text-[#b49b69] hover:text-[#ead5a1]'
+            }`}
+          >
+            <span>The Lands Between</span>
+            <ChevronDown
+              size={12}
+              className={`shrink-0 transition-transform duration-150 ${
+                worldMenuOpen ? 'rotate-180 text-[#ead5a1]' : 'opacity-80'
+              }`}
+            />
+          </button>
+
+          {worldMenuOpen && (
+            <div
+              role="menu"
+              aria-label="Companion worlds"
+              className="er-dropdown-menu absolute right-0 top-full z-[1010] mt-2.5 w-72 rounded-md border border-[#c5a059]/35 bg-[#13110f] p-1.5 shadow-2xl shadow-black/90"
+            >
+              <div className="border-b border-[#c5a059]/15 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8f8577]">
+                Companion Worlds
+              </div>
+              <div className="mt-1 space-y-0.5">
+                {COMPANION_WORLDS.map((world) =>
+                  world.status === 'live' && world.href ? (
+                    <a
+                      key={world.id}
+                      href={world.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      role="menuitem"
+                      onClick={() => setWorldMenuOpen(false)}
+                      className="group flex cursor-pointer items-center justify-between gap-3 rounded px-2.5 py-2 text-left transition hover:bg-[#1f1a14]"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-display flex items-center gap-1.5 text-xs font-semibold text-[#efe8db] group-hover:text-[#f2dfa9]">
+                          <span className="truncate">{world.name}</span>
+                          <ExternalLink
+                            size={11}
+                            className="shrink-0 text-[#8f8577] transition-colors group-hover:text-[#dfc07b]"
+                          />
+                        </div>
+                        <div className="mt-0.5 truncate text-[11px] text-[#9b9183]">
+                          {world.subtitle}
+                        </div>
+                      </div>
+                      <span className="shrink-0 rounded border border-emerald-500/35 bg-emerald-950/40 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                        Live
+                      </span>
+                    </a>
+                  ) : (
+                    <button
+                      key={world.id}
+                      type="button"
+                      disabled
+                      aria-disabled="true"
+                      role="menuitem"
+                      className="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded px-2.5 py-2 text-left opacity-60"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-display truncate text-xs font-semibold text-[#cfc5b5]">
+                          {world.name}
+                        </div>
+                        <div className="mt-0.5 truncate text-[11px] text-[#787064]">
+                          {world.subtitle}
+                        </div>
+                      </div>
+                      <span className="shrink-0 rounded border border-[#c5a059]/20 bg-[#1a1714] px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-[#8f8577]">
+                        Coming Soon
+                      </span>
+                    </button>
+                  )
+                )}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Mobile (< 768px) Active Pill + Accessible Hamburger Toggle */}
@@ -199,6 +327,60 @@ export function TopNav({ activeMode, onModeChange }: TopNavProps) {
                   </button>
                 );
               })}
+            </div>
+
+            {/* Companion World Switcher inside Mobile Drawer */}
+            <div className="mt-3 border-t border-[#c5a059]/20 pt-3">
+              <div className="font-display px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#b49b69]">
+                The Lands Between · Switch World
+              </div>
+              <div className="divide-y divide-[#c5a059]/10">
+                {COMPANION_WORLDS.map((world) =>
+                  world.status === 'live' && world.href ? (
+                    <a
+                      key={world.id}
+                      href={world.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded px-3 py-2 text-left transition hover:bg-[#1a1714]"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-display flex items-center gap-1.5 text-xs font-semibold text-[#efe8db]">
+                          <span className="truncate">{world.name}</span>
+                          <ExternalLink size={11} className="shrink-0 text-[#dfc07b]" />
+                        </div>
+                        <div className="mt-0.5 truncate text-[11px] text-[#9b9183]">
+                          {world.subtitle}
+                        </div>
+                      </div>
+                      <span className="shrink-0 rounded border border-emerald-500/35 bg-emerald-950/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                        Live
+                      </span>
+                    </a>
+                  ) : (
+                    <button
+                      key={world.id}
+                      type="button"
+                      disabled
+                      aria-disabled="true"
+                      className="flex min-h-[44px] w-full cursor-not-allowed items-center justify-between gap-3 rounded px-3 py-2 text-left opacity-60"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-display truncate text-xs font-semibold text-[#cfc5b5]">
+                          {world.name}
+                        </div>
+                        <div className="mt-0.5 truncate text-[11px] text-[#787064]">
+                          {world.subtitle}
+                        </div>
+                      </div>
+                      <span className="shrink-0 rounded border border-[#c5a059]/20 bg-[#1a1714] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-[#8f8577]">
+                        Coming Soon
+                      </span>
+                    </button>
+                  )
+                )}
+              </div>
             </div>
           </nav>
         </>

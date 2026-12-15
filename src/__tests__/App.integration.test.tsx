@@ -150,4 +150,62 @@ describe('Gracebound App end-to-end UI flows (offline bundled data)', () => {
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.queryByRole('navigation', { name: /Mobile navigation menu/i })).not.toBeInTheDocument();
   });
+
+  it('renders world-switcher dropdown on desktop and inside mobile hamburger drawer', async () => {
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getAllByText('Uchigatana').length).toBeGreaterThan(0);
+    });
+
+    // Desktop world switcher button
+    const worldTrigger = screen.getByRole('button', {
+      name: /Switch companion world \(Current: The Lands Between\)/i,
+    });
+    expect(worldTrigger).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(worldTrigger);
+    expect(worldTrigger).toHaveAttribute('aria-expanded', 'true');
+
+    const desktopMenu = screen.getByRole('menu', { name: /Companion worlds/i });
+    const shellboundLink = Array.from(desktopMenu.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Shellbound')
+    );
+    expect(shellboundLink).toBeDefined();
+    expect(shellboundLink).toHaveAttribute('href', 'https://jimadw.github.io/Shellbound/');
+    expect(shellboundLink).toHaveAttribute('target', '_blank');
+    expect(shellboundLink).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(desktopMenu).toHaveTextContent('Live');
+
+    const blasphemousBtn = Array.from(desktopMenu.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('Blasphemous 1 & 2')
+    );
+    const darkSoulsBtn = Array.from(desktopMenu.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('Dark Souls Trilogy')
+    );
+    expect(blasphemousBtn).toBeDisabled();
+    expect(darkSoulsBtn).toBeDisabled();
+
+    // Closes on Escape
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('menu', { name: /Companion worlds/i })).not.toBeInTheDocument();
+
+    // Re-open and close on outside mousedown
+    fireEvent.click(worldTrigger);
+    expect(screen.getByRole('menu', { name: /Companion worlds/i })).toBeInTheDocument();
+    fireEvent.mouseDown(document.body);
+    expect(screen.queryByRole('menu', { name: /Companion worlds/i })).not.toBeInTheDocument();
+
+    // Mobile drawer includes the same world switcher options
+    fireEvent.click(screen.getByRole('button', { name: /Open navigation menu/i }));
+    const drawer = screen.getByRole('navigation', { name: /Mobile navigation menu/i });
+    const mobileShellbound = Array.from(drawer.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Shellbound')
+    );
+    expect(mobileShellbound).toHaveAttribute('href', 'https://jimadw.github.io/Shellbound/');
+    expect(mobileShellbound).toHaveAttribute('target', '_blank');
+    expect(mobileShellbound).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(drawer).toHaveTextContent('Blasphemous 1 & 2');
+    expect(drawer).toHaveTextContent('Dark Souls Trilogy');
+  });
 });
