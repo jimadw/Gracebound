@@ -59,10 +59,11 @@ const COMPANION_WORLDS: CompanionWorld[] = [
     status: 'live',
   },
   {
-    id: 'blasphemous',
-    name: 'Blasphemous 1 & 2',
-    subtitle: 'Cvstodia',
-    status: 'soon',
+    id: 'guiltbound',
+    name: 'Guiltbound',
+    subtitle: 'Blasphemous 1 & 2',
+    href: 'https://jimadw.github.io/Guiltbound/',
+    status: 'live',
   },
   {
     id: 'dark-souls',

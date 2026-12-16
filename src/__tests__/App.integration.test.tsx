@@ -177,13 +177,17 @@ describe('Gracebound App end-to-end UI flows (offline bundled data)', () => {
     expect(shellboundLink).toHaveAttribute('rel', 'noopener noreferrer');
     expect(desktopMenu).toHaveTextContent('Live');
 
-    const blasphemousBtn = Array.from(desktopMenu.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('Blasphemous 1 & 2')
+    const guiltboundLink = Array.from(desktopMenu.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Guiltbound')
     );
+    expect(guiltboundLink).toBeDefined();
+    expect(guiltboundLink).toHaveAttribute('href', 'https://jimadw.github.io/Guiltbound/');
+    expect(guiltboundLink).toHaveAttribute('target', '_blank');
+    expect(guiltboundLink).toHaveAttribute('rel', 'noopener noreferrer');
+
     const darkSoulsBtn = Array.from(desktopMenu.querySelectorAll('button')).find((b) =>
       b.textContent?.includes('Dark Souls Trilogy')
     );
-    expect(blasphemousBtn).toBeDisabled();
     expect(darkSoulsBtn).toBeDisabled();
 
     // Closes on Escape
@@ -202,9 +206,15 @@ describe('Gracebound App end-to-end UI flows (offline bundled data)', () => {
     const mobileShellbound = Array.from(drawer.querySelectorAll('a')).find((a) =>
       a.textContent?.includes('Shellbound')
     );
+    const mobileGuiltbound = Array.from(drawer.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Guiltbound')
+    );
     expect(mobileShellbound).toHaveAttribute('href', 'https://jimadw.github.io/Shellbound/');
     expect(mobileShellbound).toHaveAttribute('target', '_blank');
     expect(mobileShellbound).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(mobileGuiltbound).toHaveAttribute('href', 'https://jimadw.github.io/Guiltbound/');
+    expect(mobileGuiltbound).toHaveAttribute('target', '_blank');
+    expect(mobileGuiltbound).toHaveAttribute('rel', 'noopener noreferrer');
     expect(drawer).toHaveTextContent('Blasphemous 1 & 2');
     expect(drawer).toHaveTextContent('Dark Souls Trilogy');
   });
