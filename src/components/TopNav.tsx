@@ -66,10 +66,11 @@ const COMPANION_WORLDS: CompanionWorld[] = [
     status: 'live',
   },
   {
-    id: 'dark-souls',
-    name: 'Dark Souls Trilogy',
-    subtitle: 'Lordran · Drangleic · Lothric',
-    status: 'soon',
+    id: 'soulbound',
+    name: 'Soulbound',
+    subtitle: 'Dark Souls Trilogy',
+    href: 'https://jimadw.github.io/Soulbound/',
+    status: 'live',
   },
 ];
 

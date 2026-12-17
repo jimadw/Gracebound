@@ -185,10 +185,13 @@ describe('Gracebound App end-to-end UI flows (offline bundled data)', () => {
     expect(guiltboundLink).toHaveAttribute('target', '_blank');
     expect(guiltboundLink).toHaveAttribute('rel', 'noopener noreferrer');
 
-    const darkSoulsBtn = Array.from(desktopMenu.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('Dark Souls Trilogy')
+    const soulboundLink = Array.from(desktopMenu.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Soulbound')
     );
-    expect(darkSoulsBtn).toBeDisabled();
+    expect(soulboundLink).toBeDefined();
+    expect(soulboundLink).toHaveAttribute('href', 'https://jimadw.github.io/Soulbound/');
+    expect(soulboundLink).toHaveAttribute('target', '_blank');
+    expect(soulboundLink).toHaveAttribute('rel', 'noopener noreferrer');
 
     // Closes on Escape
     fireEvent.keyDown(document, { key: 'Escape' });
@@ -209,12 +212,18 @@ describe('Gracebound App end-to-end UI flows (offline bundled data)', () => {
     const mobileGuiltbound = Array.from(drawer.querySelectorAll('a')).find((a) =>
       a.textContent?.includes('Guiltbound')
     );
+    const mobileSoulbound = Array.from(drawer.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Soulbound')
+    );
     expect(mobileShellbound).toHaveAttribute('href', 'https://jimadw.github.io/Shellbound/');
     expect(mobileShellbound).toHaveAttribute('target', '_blank');
     expect(mobileShellbound).toHaveAttribute('rel', 'noopener noreferrer');
     expect(mobileGuiltbound).toHaveAttribute('href', 'https://jimadw.github.io/Guiltbound/');
     expect(mobileGuiltbound).toHaveAttribute('target', '_blank');
     expect(mobileGuiltbound).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(mobileSoulbound).toHaveAttribute('href', 'https://jimadw.github.io/Soulbound/');
+    expect(mobileSoulbound).toHaveAttribute('target', '_blank');
+    expect(mobileSoulbound).toHaveAttribute('rel', 'noopener noreferrer');
     expect(drawer).toHaveTextContent('Blasphemous 1 & 2');
     expect(drawer).toHaveTextContent('Dark Souls Trilogy');
   });

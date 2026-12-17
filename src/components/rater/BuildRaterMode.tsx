@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import {
   AlertCircle,
   AlertTriangle,
+  Check,
   CheckCircle2,
   Gauge,
   Info,
@@ -199,13 +200,23 @@ export function BuildRaterMode({
                   loading={catalogLoading}
                   label="Equipped Weapon"
                 />
-                <label className="mt-2 inline-flex cursor-pointer items-center gap-2 text-xs text-[#cfc5b5]">
+                <label className="mt-2.5 inline-flex cursor-pointer select-none items-center gap-2 text-xs text-[#cfc5b5] transition-colors hover:text-[#efe8db]">
                   <input
                     type="checkbox"
                     checked={twoHanded}
                     onChange={(e) => setTwoHanded(e.target.checked)}
-                    className="h-3.5 w-3.5 rounded border-[#c5a059]/40 bg-[#0f0d0b] accent-[#c5a059]"
+                    className="peer sr-only"
                   />
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition peer-focus-visible:ring-1 peer-focus-visible:ring-[#c5a059]/60 ${
+                      twoHanded
+                        ? 'border-[#c5a059] bg-[#262016] text-[#f2dfa9]'
+                        : 'border-[#c5a059]/35 bg-[#0f0d0b] text-transparent'
+                    }`}
+                  >
+                    <Check size={11} strokeWidth={2.75} />
+                  </span>
                   <span>Two-Handing Weapon (+50% effective Strength)</span>
                 </label>
               </div>

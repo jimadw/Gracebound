@@ -20,13 +20,13 @@ describe('file:// protocol & GitHub Pages relative asset verification', () => {
 
     const stripQuery = (ref) => ref.split('?')[0];
 
-    // Verify favicon & stylesheet use relative ./ paths with cache-busting ?v=4 and exist on disk
+    // Verify favicon & stylesheet use relative ./ paths with cache-busting ?v=5 and exist on disk
     const iconLink = doc.querySelector('link[rel="icon"]');
-    expect(iconLink?.getAttribute('href')).toBe('./favicon.svg?v=4');
+    expect(iconLink?.getAttribute('href')).toBe('./favicon.svg?v=5');
     expect(fs.existsSync(path.join(rootDir, stripQuery(iconLink.getAttribute('href')).slice(2)))).toBe(true);
 
     const cssLink = doc.querySelector('link[rel="stylesheet"][href^="./"]');
-    expect(cssLink?.getAttribute('href')).toBe('./assets/app.css?v=4');
+    expect(cssLink?.getAttribute('href')).toBe('./assets/app.css?v=5');
     const cssPath = path.join(rootDir, stripQuery(cssLink.getAttribute('href')).slice(2));
     expect(fs.existsSync(cssPath)).toBe(true);
 
@@ -39,14 +39,14 @@ describe('file:// protocol & GitHub Pages relative asset verification', () => {
     expect(builtCss).toContain('cursor:pointer');
     expect(builtCss).toContain('cursor:not-allowed');
 
-    // Verify all scripts use relative ./ paths with ?v=4 in exact load order and exist on disk
+    // Verify all scripts use relative ./ paths with ?v=5 in exact load order and exist on disk
     const scripts = Array.from(doc.querySelectorAll('script[src]')).map((s) =>
       s.getAttribute('src')
     );
     expect(scripts).toEqual([
-      './data/fanapi-bundle.js?v=4',
-      './data/app-data.js?v=4',
-      './assets/app.js?v=4',
+      './data/fanapi-bundle.js?v=5',
+      './data/app-data.js?v=5',
+      './assets/app.js?v=5',
     ]);
 
     for (const relSrc of scripts) {
